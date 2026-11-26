@@ -44,4 +44,6 @@ La ruta llama a `https://wizard-ai-api.com/api/public/kaiman/chat`. Si el backen
 
 ## Estado y pendientes
 
+Retest del 26 de noviembre: las preguntas explícitas de precios mensuales y anuales responden correctamente en español e inglés, y Boost/Plus/Max se distinguen de las suscripciones. Sigue pendiente un seguimiento: tras preguntar por Business mensual, «¿Y si lo contrato anual?» conserva `session_id` pero devuelve que no hay información. `sessionId` creó otra sesión en la prueba realizada, por lo que se conserva snake_case en la integración. Ver [evidencia, fallo de contexto y pendiente operativo de facturación](chat-publico-precios-retest-2026-11-26.md).
+
 En el smoke posterior al hotfix del 6 de noviembre, los ejemplos de seguimiento sobre videos y anuncios conservaron el tema, los planes se respondieron como Starter / Pro / Business y las fuentes fueron títulos legibles. Son títulos, no URLs. La muestra no confirma cada capacidad ni el comportamiento bajo carga o al expirar la sesión. Backend comunica un TTL aproximado de 30 minutos y hasta 12 turnos; no se han verificado esos límites. Ver [evaluación](chat-publico-evaluacion.md) y [ticket](tickets/backend/chat-publico-sesion-sin-contexto-2026-11-04.md).

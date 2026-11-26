@@ -16,7 +16,7 @@ import {
 import { getLanding, getWireframe, type Locale } from '../../i18n';
 import { blogIndexPath, blogPostPath } from '../../lib/blog-paths';
 import { signupUrlForPlan } from '../../lib/plan-handoff';
-import { formatUsd, plans, signupUrl } from '../../lib/plans';
+import { formatUsd, plans, planTerms, signupUrl } from '../../lib/plans';
 import { asset } from '../../lib/asset';
 import { listPublishedPosts } from '../../server/repositories/posts';
 import { PlanFinder } from '../plan/PlanFinder';
@@ -759,6 +759,7 @@ const gradientLabel =
 								{formatUsd(plan.monthlyUsd)}
 								<span class="text-base font-semibold text-white/70"> {copy.plans.perMonth}</span>
 							</p>
+							<p class="text-sm font-semibold text-primary-200">{copy.plans.annualOffer.replace('{price}', formatUsd(planTerms(plan, 'annual').priceUsd)).replace('{credits}', planTerms(plan, 'annual').creditsPerMonth.toLocaleString('en-US'))}</p>
 							<ul class="flex flex-col gap-1.5 text-sm text-white">
 								<li>
 									<Tooltip content={copy.plans.creditsTip}>
@@ -799,6 +800,7 @@ const gradientLabel =
 					))
 				}
 			</ul>
+			<p class="mt-4 text-sm text-ink/75">{copy.plans.annualDetails}</p>
 			<div class="mt-4 rounded-2xl border border-white/10 bg-[#18154E] p-5 sm:p-6 lg:p-7">
 				<h3 class="font-display text-2xl font-semibold text-white">{copy.plans.names.enterprise}</h3>
 				<div class="mt-4 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">

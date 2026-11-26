@@ -1,8 +1,8 @@
 import { AudioLines, Clapperboard, Globe, Image, Presentation, ScrollText } from 'lucide-react';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useId, useMemo, useState, type ReactNode } from 'react';
 import type { LandingCopy } from '../../i18n/locales/es/landing';
 import { signupUrlForPlan, writePlanCookie } from '../../lib/plan-handoff';
-import { creditUnitUsd, formatUsd, pieceCredits, plans, recommendPlan } from '../../lib/plans';
+import { creditUnitUsd, formatUsd, pieceCredits, plans, planTerms, recommendPlan, type BillingCycle } from '../../lib/plans';
 
 type PlanFinderProps = {
 	copy: LandingCopy['finder'];
@@ -70,7 +70,9 @@ function Slider({
 }
 
 export function PlanFinder({ copy, planNames }: PlanFinderProps) {
-	const maxPlanCredits = Math.max(...plans.map((plan) => plan.credits));
+	const [billingCycle, setBillingCycle] = useState<BillingCycle>('monthly');
+	const billingId = useId();
+	const maxPlanCredits = Math.max(...plans.map((plan) => planTerms(plan, billingCycle).creditsPerMonth));
 	const [image, setImage] = useState(10);
 	const [video, setVideo] = useState(10);
 	const [script, setScript] = useState(5);
@@ -85,7 +87,7 @@ export function PlanFinder({ copy, planNames }: PlanFinderProps) {
 		audioMinutes * pieceCredits.creditsPerAudioMinute +
 		presentation * pieceCredits.presentation +
 		website * pieceCredits.website;
-	const planId = recommendPlan(credits);
+	const planId = recommendPlan(credits, billingCycle);
 	const plan = plans.find((item) => item.id === planId);
 	const href = signupUrlForPlan(planId);
 
@@ -96,13 +98,25 @@ export function PlanFinder({ copy, planNames }: PlanFinderProps) {
 		if (!plan) return null;
 		return {
 			name: planNames[plan.id],
-			price: formatUsd(plan.monthlyUsd),
-			unit: formatUsd(creditUnitUsd(plan.monthlyUsd, plan.credits)),
+			price: formatUsd(planTerms(plan, billingCycle).priceUsd),
+			unit: formatUsd(creditUnitUsd(plan.monthlyUsd, planTerms(plan, billingCycle).creditsPerMonth)),
 		};
-	}, [plan, planId, planNames]);
+	}, [plan, planId, planNames, billingCycle]);
 
 	return (
 		<div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+			<fieldset className="min-w-0 lg:col-span-2">
+				<legend className="mb-3 font-display text-sm font-semibold text-white">{copy.billingLabel}</legend>
+				<div className="flex flex-wrap gap-3">
+					{(['monthly', 'annual'] as const).map(cycle => (
+						<label key={cycle} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-primary-300 px-4 text-sm font-semibold text-white has-[:checked]:bg-primary">
+							<input type="radio" name={billingId} value={cycle} checked={billingCycle === cycle} onChange={() => setBillingCycle(cycle)} className="size-4 accent-primary" />
+							{copy[cycle]}
+						</label>
+					))}
+				</div>
+				<p className="mt-3 text-sm text-neutral-300">{copy.billingNote}</p>
+			</fieldset>
 			<div className="flex flex-col gap-8 rounded-2xl bg-gradient-to-br from-ink-200 to-ink-100 p-6">
 				<Slider
 					id="pieces-image"
@@ -164,7 +178,7 @@ export function PlanFinder({ copy, planNames }: PlanFinderProps) {
 						<p className="font-display text-4xl font-semibold text-white">{result.name}</p>
 						{result.price ? (
 							<p className="text-lg text-white">
-								{result.price} {copy.perMonth}
+								{result.price} {billingCycle === 'annual' ? copy.perYear : copy.perMonth}
 							</p>
 						) : (
 							<p className="text-base text-pretty text-neutral-200">{copy.enterprise.replace('{credits}', maxPlanCredits.toLocaleString('en-US'))}</p>

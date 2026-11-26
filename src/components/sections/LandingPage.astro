@@ -14,6 +14,7 @@ import {
 	creditUnitUsd,
 	formatUsd,
 	plans,
+	planTerms,
 	signupUrl,
 } from '../../lib/plans';
 import { asset } from '../../lib/asset';
@@ -1015,6 +1016,7 @@ const origenChapterLabel = locale === 'en' ? 'Origin' : 'Origen';
 								{formatUsd(plan.monthlyUsd)}
 								<span class="text-base font-semibold text-neutral-300"> {copy.plans.perMonth}</span>
 							</p>
+							<p class="text-sm text-primary-200">{copy.plans.annualOffer.replace('{price}', formatUsd(planTerms(plan, 'annual').priceUsd)).replace('{credits}', planTerms(plan, 'annual').creditsPerMonth.toLocaleString('en-US'))}</p>
 							<p class="text-sm text-pretty text-neutral-200">{copy.plans.blurbs[plan.id]}</p>
 							<ul class="flex flex-col gap-1.5 text-sm text-neutral-200">
 								<li class="inline-flex items-center gap-2">
@@ -1045,6 +1047,7 @@ const origenChapterLabel = locale === 'en' ? 'Origin' : 'Origen';
 				}
 			</ul>
 			</div>
+			<p class="text-sm text-neutral-300">{copy.plans.annualDetails}</p>
 			<div class="flex w-full flex-col gap-5 rounded-xl border border-white/10 bg-ink-200 p-6 sm:p-8">
 				<h3 class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{copy.plans.names.enterprise}</h3>
 				<p class="w-full max-w-none text-base text-pretty text-neutral-200">{copy.plans.blurbs.enterprise}</p>

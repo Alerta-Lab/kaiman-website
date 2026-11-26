@@ -354,6 +354,11 @@ export const landing = {
 		],
 	},
 	finder: {
+		billingLabel: 'Comparar facturación',
+		monthly: 'Mensual',
+		annual: 'Anual (+10% créditos/mes)',
+		billingNote: 'El anual se cobra por adelantado y añade 10% de créditos cada mes. El ciclo de contratación se confirma en la plataforma.',
+		perYear: 'al año',
 		title: '¿Cuántas piezas necesitas al mes?',
 		intro:
 			'Indica imágenes, clips de video, guiones, minutos de audio, slides y websites. El resultado es una estimación aproximada de créditos y del plan que podría cubrir ese volumen.',
@@ -384,6 +389,8 @@ export const landing = {
 		cta: 'Obtener plan',
 	},
 	plans: {
+		annualOffer: 'Anual: {price}/año · {credits} créditos/mes',
+		annualDetails: 'Facturación anual por adelantado: mismo precio mensual × 12 y 10% más créditos cada mes. El ciclo se confirma en la plataforma.',
 		title: 'Un mejor marketing debe estar al alcance de tu negocio.',
 		intro:
 			'Elige el plan que mejor se adapte a las necesidades de tu empresa. Todos los planes de Kaiman parten del mismo Brand Understanding y te dan acceso a capacidades de marketing diseñadas para ayudarte a trabajar mejor y más eficientemente.',

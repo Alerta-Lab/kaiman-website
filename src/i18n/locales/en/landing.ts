@@ -355,6 +355,11 @@ export const landing = {
 		],
 	},
 	finder: {
+		billingLabel: 'Compare billing',
+		monthly: 'Monthly',
+		annual: 'Annual (+10% credits/month)',
+		billingNote: 'Annual billing is paid upfront and adds 10% more credits each month. Confirm the billing cycle on the platform.',
+		perYear: 'per year',
 		title: 'How many pieces do you need each month?',
 		intro:
 			'Enter images, video clips, scripts, audio minutes, slides, and websites. The result is an approximate estimate of credits and of the plan that could cover that volume.',
@@ -385,6 +390,8 @@ export const landing = {
 		cta: 'Get this plan',
 	},
 	plans: {
+		annualOffer: 'Annual: {price}/year · {credits} credits/month',
+		annualDetails: 'Annual billing is paid upfront: the same monthly price × 12 and 10% more credits each month. Confirm the billing cycle on the platform.',
 		title: 'Better marketing should be within reach for your business.',
 		intro:
 			'Choose the plan that best fits your company’s needs. Every Kaiman plan starts from the same Brand Understanding and gives you access to marketing capabilities designed to help you work better and more efficiently.',

@@ -29,6 +29,15 @@ export const plans = [
 export type PlanId = (typeof plans)[number]['id'] | 'enterprise';
 
 export type Plan = (typeof plans)[number];
+export type BillingCycle = 'monthly' | 'annual';
+
+/** Annual billing is paid upfront; the 10% bonus applies to each month's allowance. */
+export function planTerms(plan: Plan, cycle: BillingCycle = 'monthly') {
+	return {
+		priceUsd: plan.monthlyUsd * (cycle === 'annual' ? 12 : 1),
+		creditsPerMonth: cycle === 'annual' ? Math.round(plan.credits * 110 / 100) : plan.credits,
+	};
+}
 
 /** One-time credit packs from the platform billing catalog. */
 export const creditPacks = [
@@ -78,7 +87,7 @@ export function formatUsd(value: number): string {
 	}).format(value);
 }
 
-export function recommendPlan(credits: number): PlanId {
-	const match = plans.find((plan) => credits <= plan.credits);
+export function recommendPlan(credits: number, cycle: BillingCycle = 'monthly'): PlanId {
+	const match = plans.find((plan) => credits <= planTerms(plan, cycle).creditsPerMonth);
 	return match?.id ?? 'enterprise';
 }
