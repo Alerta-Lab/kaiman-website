@@ -2,8 +2,9 @@ import { signupUrl } from './plans';
 
 export const planCookieName = 'kaiman_plan';
 
-/** Keep billing's internal scale ID out of public Business registration links. */
+/** Use the public plan names in registration links and cookies. */
 function publicPlanCode(planId: string): string {
+	if (planId === 'start') return 'starter';
 	return planId === 'scale' ? 'business' : planId;
 }
 
