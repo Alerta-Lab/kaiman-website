@@ -49,7 +49,7 @@ export const posts = pgTable(
 		coverUrl: text('cover_url'),
 		coverAlt: text('cover_alt'),
 		categoryId: uuid('category_id').references(() => categories.id, { onDelete: 'set null' }),
-		editorial: jsonb('editorial').$type<{ coverCaption: string; coverPrompt: string; bodyAlt: string; bodyCaption: string; bodyPrompt: string; approvedAt: string | null; bodyImageUrl: string | null }>(),
+		editorial: jsonb('editorial').$type<{ coverCaption: string; coverPrompt: string; bodyAlt: string; bodyCaption: string; bodyPrompt: string; approvedAt: string | null; bodyImageUrl: string | null; authorName?: string; authorBio?: string; coverWidth?: number; coverHeight?: number; socialImageUrl?: string; sourceBatch?: string; sourceFile?: string }>(),
 		publishedAt: timestamp('published_at', { withTimezone: true }),
 		createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
 		updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),

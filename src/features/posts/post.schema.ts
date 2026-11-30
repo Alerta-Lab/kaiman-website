@@ -24,7 +24,7 @@ export const postInputSchema = z.object({
 	tags: z.array(z.string().trim().min(2).max(50)).max(8).default([]),
 	categoryId: z.uuid().nullable().optional(),
 	translationGroupId: z.uuid().optional(),
-	editorial: z.object({ coverCaption: z.string().max(2000), coverPrompt: z.string().max(12000), bodyAlt: z.string().max(500), bodyCaption: z.string().max(2000), bodyPrompt: z.string().max(12000) }).optional(),
+	editorial: z.object({ coverCaption: z.string().max(2000), coverPrompt: z.string().max(12000), bodyAlt: z.string().max(500), bodyCaption: z.string().max(2000), bodyPrompt: z.string().max(12000), authorName: z.string().trim().min(1).max(200).optional(), authorBio: z.string().trim().max(2000).optional(), coverWidth: z.number().int().positive().optional(), coverHeight: z.number().int().positive().optional(), socialImageUrl: z.url().optional() }).optional(),
 });
 
 export type PostInput = z.infer<typeof postInputSchema>;

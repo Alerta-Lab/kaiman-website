@@ -57,7 +57,7 @@ const copy =
 				<Menu aria-hidden="true" size={22} className="group-open:hidden" />
 				<X aria-hidden="true" size={22} className="hidden group-open:block" />
 			</summary>
-			<div class="absolute inset-x-0 top-full max-h-[calc(100dvh-3.5rem)] space-y-4 overflow-y-auto border-t border-primary-200 bg-white px-5 py-4 shadow-lg">
+			<div class="absolute inset-x-0 top-full hidden max-h-[calc(100dvh-3.5rem)] space-y-4 overflow-y-auto border-t border-primary-200 bg-white px-5 py-4 shadow-lg group-open:block">
 				{categories.length > 0 && (
 					<div role="group" aria-label={copy.categoriesNav} class="border-b border-primary-200 pb-2">
 						{categories.slice(0, 3).map((category) => (

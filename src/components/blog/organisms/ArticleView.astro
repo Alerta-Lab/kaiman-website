@@ -1,9 +1,9 @@
 ---
 import { ArrowLeft } from 'lucide-react';
-import { blogAuthor } from '../../../lib/blog-author';
+import { articleAuthor } from '../../../lib/blog-author';
 import type { Locale } from '../../../i18n';
 import { blogCategoryPath, blogIndexPath, blogTagPath } from '../../../lib/blog-paths';
-import { renderArticleMarkdown } from '../../../features/posts/article-faq';
+import { articleFaqSchema, renderArticleMarkdown } from '../../../features/posts/article-faq';
 import { categoryDisplayName, getPostById, tagDisplayName } from '../../../server/repositories/posts';
 
 /** Article body shared by the public page and the admin preview, so both render identically. */
@@ -13,6 +13,8 @@ interface Props {
 }
 
 const { post, locale } = Astro.props;
+const author = articleAuthor(post.editorial);
+const suppliedCoverSize = !!(post.editorial?.coverWidth && post.editorial?.coverHeight);
 
 const imageAlt = (post.editorial?.bodyAlt ?? '').replace(/[\[\]\\]/g, '\\$&');
 const imageCaption = post.editorial?.bodyCaption ?? '';
@@ -20,6 +22,7 @@ const imageMarkdown = post.editorial?.bodyImageUrl
 	? `![${imageAlt}](${post.editorial.bodyImageUrl})${imageCaption ? `\n\n*${imageCaption}*` : ''}`
 	: '';
 const html = await renderArticleMarkdown(post.markdown.replace('[IMAGEN_INTERIOR]', imageMarkdown), locale);
+const faqSchema = await articleFaqSchema(post.markdown);
 const backLabel = locale === 'en' ? 'Back to blog' : 'Volver al blog';
 ---
 
@@ -40,16 +43,17 @@ const backLabel = locale === 'en' ? 'Back to blog' : 'Volver al blog';
 		))}
 	</div>
 	<h1 class="font-headline text-4xl font-bold leading-[1.05] tracking-tight text-black md:text-6xl">{post.title}</h1>
-	<p class="mt-4 text-sm text-black/75">{locale === 'es' ? 'Por' : 'By'} {blogAuthor.name}</p>
+	<p class="mt-4 text-sm text-black/75">{locale === 'es' ? 'Por' : 'By'} {author.name}</p>
+	{post.editorial?.authorBio && <p class="mt-1 text-sm text-black/70">{post.editorial.authorBio}</p>}
 	<p class="mt-gap-block max-w-[42rem] text-xl leading-relaxed text-black/75">{post.excerpt}</p>
 	{post.coverUrl && (
 		<figure>
 			<img
 				src={post.coverUrl}
 				alt={post.coverAlt ?? ''}
-				width="1200"
-				height="675"
-				class="mt-gap-page aspect-video w-full rounded-xl object-cover"
+				width={post.editorial?.coverWidth ?? 1200}
+				height={post.editorial?.coverHeight ?? 675}
+				class:list={['mt-gap-page w-full rounded-xl', suppliedCoverSize ? 'h-auto' : 'aspect-video object-cover']}
 			/>
 			{post.editorial?.coverCaption && <figcaption class="mt-2 text-sm text-black/70">{post.editorial.coverCaption}</figcaption>}
 		</figure>
@@ -58,9 +62,11 @@ const backLabel = locale === 'en' ? 'Back to blog' : 'Volver al blog';
 		class="prose prose-lg mt-12 max-w-none prose-headings:font-headline prose-headings:tracking-tight prose-a:font-bold prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-p:text-black/80"
 		set:html={html}
 	/>
+	{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')} />}
 </article>
 
 <style>
+	:global(article .prose img) { display: block; max-width: 100%; height: auto; }
 	:global(.article-faq) { border-bottom: 1px solid var(--color-primary-200, #e2dcff); }
 	:global(.article-faq summary) { display: flex; justify-content: space-between; gap: 1rem; cursor: pointer; padding: 1.25rem 0; font-weight: 700; list-style: none; }
 	:global(.article-faq summary::-webkit-details-marker) { display: none; }
@@ -72,6 +78,7 @@ const backLabel = locale === 'en' ? 'Back to blog' : 'Volver al blog';
 	:global(.article-cta) { margin: 3rem 0; border-radius: 1.25rem; background: linear-gradient(115deg, #5b1cda, #2858df); padding: 2rem 1.5rem; color: white; text-align: center; }
 	:global(.article-cta-headline p), :global(.article-cta-headline p strong) { color: #fff; }
 	:global(.article-cta-headline p) { margin: 0; font-family: inherit; font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+	:global(.article-cta-headline + a) { margin-top: 1.25rem; }
 	:global(.article-cta-hook p) { margin: 0.75rem 0 1.5rem; color: white; font-style: normal; }
 	:global(.article-cta a) { display: inline-block; border-radius: 0.625rem; background: white; padding: 0.75rem 1.5rem; color: #281061; text-decoration: none; }
 	:global(.article-cta a:hover) { background: #f0edff; text-decoration: none; }

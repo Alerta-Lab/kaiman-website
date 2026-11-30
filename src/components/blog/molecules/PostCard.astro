@@ -24,7 +24,7 @@ const href = blogPostPath(locale, post.slug);
 					<img
 						src={post.coverUrl}
 						alt={post.coverAlt ?? ''}
-						class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+						class:list={['h-full w-full', post.editorial?.coverWidth && post.editorial?.coverHeight ? 'object-contain' : 'object-cover transition-transform duration-500 group-hover:scale-[1.02]']}
 						loading="lazy"
 						decoding="async"
 					/>
