@@ -3,6 +3,7 @@ import type { ImportLocale } from './word-import';
 import { renderMarkdown } from '../../lib/markdown';
 import { signupUrl } from '../../lib/plans';
 import { normalizeSignupCtas, signupCta } from './signup-cta';
+import { articleTables } from './article-tables';
 
 const ctaMarker = (block: string, part: 'hook-line' | 'headline') => {
 	return closingCtaPart(block) === part || block.trim() === `<!-- kaiman:cta-${part} -->`;
@@ -112,5 +113,5 @@ export async function renderArticleMarkdown(markdown: string, locale: ImportLoca
 		i = entry.end - 1;
 	}
 	await flush();
-	return chunks.join('\n');
+	return articleTables(chunks.join('\n'), locale);
 }

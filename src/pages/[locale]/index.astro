@@ -6,6 +6,7 @@ import { getLanding, getWireframe, isLocale, locales, type Locale } from '../../
 import { plans, signupUrl } from '../../lib/plans';
 import { localeUrl } from '../../lib/locale-url';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { organizationSchema } from '../../lib/organization';
 
 export function getStaticPaths() {
 	return locales.map((locale) => ({ params: { locale } }));
@@ -25,13 +26,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const structuredData = {
 	'@context': 'https://schema.org',
 	'@graph': [
-		{
-			'@type': 'Organization',
-			'@id': `${origin}#organization`,
-			name: 'Kaiman',
-			url: origin,
-			logo: new URL('/brand/logo.png', origin).toString(),
-		},
+		organizationSchema(origin),
 		{
 			'@type': 'SoftwareApplication',
 			'@id': `${origin}#software`,

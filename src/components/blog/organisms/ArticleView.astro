@@ -67,6 +67,26 @@ const backLabel = locale === 'en' ? 'Back to blog' : 'Volver al blog';
 
 <style>
 	:global(article .prose img) { display: block; max-width: 100%; height: auto; }
+	:global(.article-comparison) { max-width: 100%; margin-block: 2rem; overflow-x: auto; }
+	:global(.article-comparison table) { display: table; width: 100%; min-width: calc(var(--comparison-columns) * 8rem); margin: 0; table-layout: fixed; border-collapse: collapse; font-size: 0.875rem; line-height: 1.5; }
+	:global(.article-comparison th), :global(.article-comparison td) { padding: 1rem; vertical-align: top; text-align: left; overflow-wrap: anywhere; border-bottom: 1px solid var(--color-primary-200, #e2dcff); }
+	:global(.article-comparison thead th) { background: var(--color-primary-100, #ede9ff); color: var(--color-primary-800, #42209f); font-weight: 700; }
+	:global(.article-comparison tbody th) { color: var(--color-black, #212121); font-weight: 700; }
+	:global(.article-comparison tbody tr:nth-child(even)) { background: var(--color-primary-50, #f7f5ff); }
+	@media (min-width: 1024px) {
+		:global(.article-comparison) { --comparison-width: min(var(--container-6xl, 72rem), calc(100vw - 4rem)); width: var(--comparison-width); max-width: none; margin-inline: calc((100% - var(--comparison-width)) / 2); }
+	}
+	@media (max-width: 767px) {
+		:global(.article-comparison) { overflow: visible; }
+		:global(.article-comparison table) { display: block; min-width: 0; }
+		:global(.article-comparison thead) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+		:global(.article-comparison tbody) { display: grid; gap: 1rem; }
+		:global(.article-comparison tbody tr) { display: block; overflow: hidden; border: 1px solid var(--color-primary-200, #e2dcff); border-radius: var(--radius-xl, 0.75rem); background: white; }
+		:global(.article-comparison tbody th) { display: block; padding: 0.75rem 1rem; background: var(--color-primary-100, #ede9ff); color: var(--color-primary-800, #42209f); }
+		:global(.article-comparison td) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1rem; padding: 0.75rem 1rem; }
+		:global(.article-comparison td::before) { content: attr(data-label); color: var(--color-black, #212121); font-weight: 600; }
+		:global(.article-comparison td:last-child) { border-bottom: 0; }
+	}
 	:global(.article-faq) { border-bottom: 1px solid var(--color-primary-200, #e2dcff); }
 	:global(.article-faq summary) { display: flex; justify-content: space-between; gap: 1rem; cursor: pointer; padding: 1.25rem 0; font-weight: 700; list-style: none; }
 	:global(.article-faq summary::-webkit-details-marker) { display: none; }

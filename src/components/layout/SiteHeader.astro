@@ -7,6 +7,7 @@ import { localeUrl } from '../../lib/locale-url';
 import { loginUrl, signupUrl } from '../../lib/plans';
 import Button from '../ui/Button.astro';
 import LanguageMenu from './LanguageMenu.astro';
+import { aboutPagePath } from '../../lib/about';
 
 interface Props {
 	locale: Locale;
@@ -18,6 +19,7 @@ const home = localeUrl(locale);
 const plansHref = `${home}#planes`;
 
 const menuLinks = [
+	{ href: aboutPagePath(locale), label: copy.nav.menu },
 	{ href: `${home}#origen`, label: copy.nav.how },
 	{ href: `${home}#brand-understanding`, label: copy.nav.brand },
 	{ href: `${home}#playbooks`, label: copy.nav.playbooks },
@@ -34,7 +36,7 @@ const menuLinks = [
 		class="mx-auto flex max-w-content items-center justify-between gap-3 rounded-2xl border border-black-stroke bg-ink-100/80 px-4 py-2 backdrop-blur-md"
 	>
 		<div class="flex min-w-0 items-center gap-2 sm:gap-3">
-			<a href={home} class="flex shrink-0 items-center" aria-current="page">
+			<a href={home} class="flex shrink-0 items-center" aria-current={Astro.url.pathname === home ? 'page' : undefined}>
 				<img
 					src={asset('/brand/kaiman-logo.png')}
 					alt={copy.meta.title}
@@ -43,19 +45,12 @@ const menuLinks = [
 					class="h-8 w-auto"
 				/>
 			</a>
-			<button
-				type="button"
+			<a
+				href={aboutPagePath(locale)}
 				class="hidden h-10 items-center gap-2 rounded-lg px-3 text-sm font-display font-semibold text-neutral-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:inline-flex"
-				data-menu-button
-				data-open="false"
-				data-open-label={copy.nav.openMenu}
-				data-close-label={copy.nav.closeMenu}
-				aria-expanded="false"
-				aria-controls="site-menu"
-				aria-label={copy.nav.openMenu}
 			>
 				{copy.nav.menu}
-			</button>
+			</a>
 			<a
 				href={plansHref}
 				class="hidden h-10 items-center rounded-lg px-3 text-sm font-display font-semibold text-neutral-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:inline-flex"
@@ -75,7 +70,7 @@ const menuLinks = [
 			</div>
 			<button
 				type="button"
-				class="inline-flex size-10 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+				class="inline-flex size-10 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 				data-menu-button
 				data-open="false"
 				data-open-label={copy.nav.openMenu}

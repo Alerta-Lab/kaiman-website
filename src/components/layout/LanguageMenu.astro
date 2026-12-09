@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, Languages } from 'lucide-react';
 import { localeLabels, locales, type Locale } from '../../i18n';
 import { pathWithoutLocale } from '../../lib/blog-paths';
 import { localeUrl } from '../../lib/locale-url';
+import { aboutPagePath, aboutSlugs } from '../../lib/about';
 
 interface Props {
 	locale: Locale;
@@ -17,6 +18,7 @@ const { locale, label, path, placement = 'bottom' } = Astro.props;
 const currentPath = path ?? pathWithoutLocale(Astro.url.pathname);
 const pathForLocale = currentPath === '/' ? '/' : currentPath.replace(/^\//, '');
 const dropUp = placement === 'top';
+const onAboutPage = Object.values(aboutSlugs).some(slug => slug === pathForLocale.replace(/\/$/, ''));
 ---
 
 <details class="group relative inline-block w-fit max-w-full">
@@ -50,7 +52,7 @@ const dropUp = placement === 'top';
 	>
 		{
 			locales.map((code) => {
-				const href = localeUrl(code, pathForLocale);
+				const href = onAboutPage ? aboutPagePath(code) : localeUrl(code, pathForLocale);
 				return (
 					<a
 						href={href}

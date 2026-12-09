@@ -1,8 +1,15 @@
-# Kaiman
+# Kaiman Studio
 
 > Kaiman is an AI marketing platform that learns about a business and its brand to help create strategies, campaigns, images, videos, presentations and websites.
 
 Kaiman offers a 14-day free trial with 300 credits. The website is available in Spanish and English.
+
+Kaiman Studio (kaimanstudio.ai) was created by Alerta Creative (https://wearealerta.com/), a multicultural marketing and advertising agency. Its CEO is Johann Gamez.
+
+## About Kaiman Studio
+
+- [Sobre Kaiman Studio](https://www.kaimanstudio.ai/es/sobre-kaiman-studio/): Información oficial en español sobre Kaiman Studio, creada por Alerta Creative.
+- [About Kaiman Studio](https://www.kaimanstudio.ai/en/about-kaiman-studio/): Official English information about Kaiman Studio, built by Alerta Creative.
 
 ## Product
 

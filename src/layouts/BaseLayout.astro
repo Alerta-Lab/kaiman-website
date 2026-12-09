@@ -8,10 +8,13 @@ interface Props {
 	locale: Locale;
 	title: string;
 	description: string;
+	canonical?: string;
+	languagePaths?: Record<Locale, string>;
 }
 
 const { locale, title, description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const canonical = Astro.props.canonical ?? new URL(Astro.url.pathname, Astro.site).toString();
+const { languagePaths } = Astro.props;
 const socialImage = 'https://cmylqqaypknpci5z.public.blob.vercel-storage.com/images/5f788c45-c0da-42ca-95b8-7f48eea5172d-kaiman-og.png';
 ---
 
@@ -22,6 +25,11 @@ const socialImage = 'https://cmylqqaypknpci5z.public.blob.vercel-storage.com/ima
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
+		{languagePaths && <>
+			<link rel="alternate" hreflang="es" href={new URL(languagePaths.es, Astro.site).toString()} />
+			<link rel="alternate" hreflang="en" href={new URL(languagePaths.en, Astro.site).toString()} />
+			<link rel="alternate" hreflang="x-default" href={new URL(languagePaths.es, Astro.site).toString()} />
+		</>}
 		<meta property="og:url" content={canonical} />
 		<meta property="og:locale" content={locale === 'es' ? 'es_419' : 'en_US'} />
 		<meta property="og:title" content={title} />

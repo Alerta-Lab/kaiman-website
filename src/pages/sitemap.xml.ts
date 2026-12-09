@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { blogCategoryPath, blogIndexPath, blogPostPath, blogTagPath } from '../lib/blog-paths';
 import { productionSiteOrigin } from '../lib/site-origin.mjs';
 import { listPublishedCategories, listPublishedPosts, listTags } from '../server/repositories/posts';
+import { aboutPagePath } from '../lib/about';
 
 const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
@@ -17,6 +18,8 @@ export const GET: APIRoute = async ({ site }) => {
 	const urls = [
 		{ loc: new URL('/es/', base).toString(), modified: new Date() },
 		{ loc: new URL('/en/', base).toString(), modified: new Date() },
+		{ loc: new URL(aboutPagePath('es'), base).toString(), modified: new Date() },
+		{ loc: new URL(aboutPagePath('en'), base).toString(), modified: new Date() },
 		{ loc: new URL(blogIndexPath('es'), base).toString(), modified: new Date() },
 		{ loc: new URL(blogIndexPath('en'), base).toString(), modified: new Date() },
 		...esPosts.map((post) => ({ loc: new URL(blogPostPath('es', post.slug), base).toString(), modified: post.updatedAt })),

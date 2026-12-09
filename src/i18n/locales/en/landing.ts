@@ -428,7 +428,7 @@ export const landing = {
 			pro: 'Best for freelancers or lean marketing teams managing one or more brands.',
 			scale: 'Best for established teams and organizations coordinating marketing efforts.',
 			enterprise:
-				'Custom pricing and allowance for organizations that need credits, seats, or brands beyond these three plans, or an AI marketing copilot tailored to their work.',
+				'Custom pricing and allowance for organizations that need credits, seats, or brands beyond these three plans, or an AI marketing solution tailored to their organization.',
 		},
 	},
 	playbooks: {

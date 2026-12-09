@@ -427,7 +427,7 @@ export const landing = {
 			pro: 'Pensado para freelancers o equipos de marketing ágiles que gestionan una o más marcas.',
 			scale: 'Pensado para equipos consolidados y organizaciones que coordinan el marketing.',
 			enterprise:
-				'Precio y cupo a medida para organizaciones que necesitan créditos, plazas o marcas fuera de estos tres planes, o un copiloto de marketing con IA a su medida.',
+				'Precio y cupo a medida para organizaciones que necesitan créditos, plazas o marcas fuera de estos tres planes, o una solución de marketing con IA adaptada a su organización.',
 		},
 	},
 	playbooks: {

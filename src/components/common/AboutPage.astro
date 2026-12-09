@@ -1,0 +1,51 @@
+---
+import { SocialIcon } from 'react-social-icons';
+import type { Locale } from '../../i18n';
+import { aboutCopy } from '../../i18n/about';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { aboutPagePath } from '../../lib/about';
+import { organizationSchema } from '../../lib/organization';
+import { signupUrl } from '../../lib/plans';
+import { officialSocialProfiles } from '../../lib/social-profiles';
+import SiteHeader from '../layout/SiteHeader.astro';
+import SiteFooter from '../layout/SiteFooter.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = aboutCopy[locale];
+const canonical = new URL(aboutPagePath(locale), Astro.site).toString();
+const organization = organizationSchema(new URL('/', Astro.site).toString());
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@graph': [organization, { '@type': 'AboutPage', '@id': `${canonical}#webpage`, url: canonical, name: copy.metaTitle, description: copy.metaDescription, inLanguage: locale === 'es' ? 'es-419' : 'en', mainEntity: { '@id': organization['@id'] } }],
+};
+---
+
+<BaseLayout locale={locale} title={copy.metaTitle} description={copy.metaDescription} canonical={canonical} languagePaths={{ es: aboutPagePath('es'), en: aboutPagePath('en') }}>
+	<script slot="structured-data" type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />
+	<SiteHeader locale={locale} />
+	<main id="contenido" class="mx-auto w-full max-w-3xl px-6 pt-32 pb-20 sm:px-10 lg:max-w-4xl lg:px-12">
+		<h1 class="font-display text-4xl font-semibold leading-tight tracking-tight text-balance text-white sm:text-5xl">{copy.title}</h1>
+		<p class="mt-6 text-base leading-relaxed text-pretty text-neutral-300 sm:text-lg">{copy.intro}</p>
+		{copy.sections.map(section => (
+			<section class="mt-10 border-t border-white/10 pt-8">
+				<h2 class="font-display text-xl font-semibold tracking-tight text-white sm:text-2xl">{section.heading}</h2>
+				{section.paragraphs.map(paragraph => <p class="mt-4 text-base leading-relaxed text-pretty text-neutral-300">{paragraph}</p>)}
+			</section>
+		))}
+		<section class="mt-10 border-t border-white/10 pt-8" aria-labelledby="official-profiles">
+			<h2 id="official-profiles" class="font-display text-xl font-semibold tracking-tight text-white sm:text-2xl">{copy.profiles}</h2>
+			<ul class="mt-4 grid gap-3 sm:grid-cols-2">
+				{officialSocialProfiles.map(profile => (
+					<li><a href={profile.url} target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-neutral-200 hover:border-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+						<SocialIcon url={profile.url} as="span" bgColor="#6B48E9" fgColor="#ffffff" style={{ height: 24, width: 24 }} aria-hidden="true" />
+						{profile.name}
+					</a></li>
+				))}
+			</ul>
+			<p class="mt-6 text-base text-neutral-300">{copy.contact}: <a href="mailto:info@kaimanstudio.ai" class="text-primary-300 underline underline-offset-4 hover:text-white">info@kaimanstudio.ai</a></p>
+		</section>
+		<a href={signupUrl} class="mt-10 inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-6 py-3 text-center text-base font-semibold text-white hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{copy.cta}</a>
+	</main>
+	<SiteFooter locale={locale} />
+</BaseLayout>
