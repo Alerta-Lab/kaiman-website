@@ -54,9 +54,7 @@ const socialImage = image ? new URL(image, Astro.site).toString() : defaultImage
 		<link rel="canonical" href={canonical} />
 		{alternateEs && <link rel="alternate" hreflang="es" href={alternateEs} />}
 		{alternateEn && <link rel="alternate" hreflang="en" href={alternateEn} />}
-		{(alternateEs || alternateEn) && (
-			<link rel="alternate" hreflang="x-default" href={alternateEs ?? alternateEn!} />
-		)}
+		<link rel="alternate" hreflang="x-default" href="https://www.kaimanstudio.ai/es/" />
 		<meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
 		<meta property="og:type" content={type} />
 		<meta property="og:locale" content={locale === 'en' ? 'en_US' : 'es_419'} />

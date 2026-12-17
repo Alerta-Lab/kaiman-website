@@ -12,6 +12,18 @@ Living notes. Append a dated entry whenever visual direction, tokens, layout, or
 
 ## Entries
 
+### 2026-12-17 — Back-to-top fijo
+
+- Botón volver arriba: siempre `fixed` a la derecha, encima del ChatOrb. Se quitó el dock/animación al llegar al footer.
+
+### 2026-12-17 — Performance: assets, video, tags, alts, hreflang
+
+- Imágenes grandes de landing en `src/assets/` + `OptimizedImage` (`astro:assets` Picture AVIF/WebP + srcset 320–1920).
+- Video demo: `preload="none"` y carga al viewport/clic (`DeferredDemoVideo`).
+- Google tags (gtag/GTM): carga diferida tras interacción o idle.
+- Alts descriptivos en 4 stories + 8 tools (ES/EN).
+- `hreflang="x-default"` → `https://www.kaimanstudio.ai/es/` (BaseLayout + BlogLayout).
+
 ### 2026-11-25 — Shell 1920px
 
 - Contenedor padre wireframe (`shell`): `max-w-[1920px]` (antes 1600).

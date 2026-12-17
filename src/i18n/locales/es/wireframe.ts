@@ -111,6 +111,7 @@ export const wireframe = {
 				job: 'Servicios especializados',
 				line: 'Confianza y reputación',
 				href: '#martinez',
+				imageAlt: 'Profesional independiente que ofrece servicios especializados',
 			},
 			{
 				id: 'ana',
@@ -118,6 +119,7 @@ export const wireframe = {
 				job: 'Productos y lanzamientos',
 				line: 'Construcción de demanda',
 				href: '#ana',
+				imageAlt: 'Creadora de productos propios presentando una línea de marca',
 			},
 			{
 				id: 'carlos',
@@ -125,6 +127,7 @@ export const wireframe = {
 				job: 'Oferta cambiante',
 				line: 'Audiencias de oportunidad',
 				href: '#carlos',
+				imageAlt: 'Vendedor o representante adaptándose a una oferta cambiante',
 			},
 			{
 				id: 'sofia',
@@ -132,6 +135,7 @@ export const wireframe = {
 				job: 'Conocimiento como producto',
 				line: 'Desarrollo de audiencia',
 				href: '#sofia',
+				imageAlt: 'Coach o educador construyendo audiencia con contenido',
 			},
 		],
 	},
@@ -261,14 +265,54 @@ export const wireframe = {
 		body3:
 			'Y como todo parte del mismo entendimiento de tu negocio, puedes pasar de una necesidad a una estrategia, de una estrategia a una pieza y de una pieza a una campaña sin empezar de cero cada vez.',
 		items: [
-			{ title: 'Generar imagen, video y música de calidad.', body: '', image: '1' },
-			{ title: 'Crear anuncios específicos para tu marca.', body: '', image: '2' },
-			{ title: 'Programar campañas en tus redes con calendario.', body: '', image: '3' },
-			{ title: 'Analizar tus resultados y mejorar tu desempeño.', body: '', image: '4' },
-			{ title: 'Crear tus propios avatares y hablar en cualquier idioma.', body: '', image: '5' },
-			{ title: 'Desarrollar websites listos para publicar.', body: '', image: '6' },
-			{ title: 'Editar fotos, video y audio.', body: '', image: '7' },
-			{ title: 'Analizar tu mercado y encontrar oportunidades de negocio.', body: '', image: '8' },
+			{
+				title: 'Generar imagen, video y música de calidad.',
+				body: '',
+				image: '1',
+				imageAlt: 'Ejemplo de generación de imagen, video y música en Kaiman',
+			},
+			{
+				title: 'Crear anuncios específicos para tu marca.',
+				body: '',
+				image: '2',
+				imageAlt: 'Anuncio creativo específico de marca generado en Kaiman',
+			},
+			{
+				title: 'Programar campañas en tus redes con calendario.',
+				body: '',
+				image: '3',
+				imageAlt: 'Calendario de campañas para programar publicaciones en redes',
+			},
+			{
+				title: 'Analizar tus resultados y mejorar tu desempeño.',
+				body: '',
+				image: '4',
+				imageAlt: 'Panel de análisis de resultados y desempeño',
+			},
+			{
+				title: 'Crear tus propios avatares y hablar en cualquier idioma.',
+				body: '',
+				image: '5',
+				imageAlt: 'Avatar personalizado hablando en varios idiomas',
+			},
+			{
+				title: 'Desarrollar websites listos para publicar.',
+				body: '',
+				image: '6',
+				imageAlt: 'Diseño de sitio web listo para publicar desde Kaiman',
+			},
+			{
+				title: 'Editar fotos, video y audio.',
+				body: '',
+				image: '7',
+				imageAlt: 'Herramientas de edición de foto, video y audio en Kaiman',
+			},
+			{
+				title: 'Analizar tu mercado y encontrar oportunidades de negocio.',
+				body: '',
+				image: '8',
+				imageAlt: 'Vista de análisis de mercado con oportunidades de negocio',
+			},
 		],
 		categoriesTitle: 'Siete tipos de generación:',
 		categories: [

@@ -109,6 +109,7 @@ export const wireframe = {
 				job: 'Specialized services',
 				line: 'Trust and reputation',
 				href: '#martinez',
+				imageAlt: 'Independent professional offering specialized services',
 			},
 			{
 				id: 'ana',
@@ -116,6 +117,7 @@ export const wireframe = {
 				job: 'Products and launches',
 				line: 'Building demand',
 				href: '#ana',
+				imageAlt: 'Product creator presenting a branded product line',
 			},
 			{
 				id: 'carlos',
@@ -123,6 +125,7 @@ export const wireframe = {
 				job: 'Changing offer',
 				line: 'Opportunity audiences',
 				href: '#carlos',
+				imageAlt: 'Seller or representative adapting to a changing offer',
 			},
 			{
 				id: 'sofia',
@@ -130,6 +133,7 @@ export const wireframe = {
 				job: 'Knowledge as product',
 				line: 'Audience development',
 				href: '#sofia',
+				imageAlt: 'Coach or educator building an audience through content',
 			},
 		],
 	},
@@ -259,14 +263,54 @@ export const wireframe = {
 		body3:
 			'And because everything starts from the same understanding of your business, you can move from a need to a strategy, from a strategy to a piece, and from a piece to a campaign without starting from zero each time.',
 		items: [
-			{ title: 'Generate quality image, video, and music.', body: '', image: '1' },
-			{ title: 'Create ads specific to your brand.', body: '', image: '2' },
-			{ title: 'Schedule campaigns on your networks with a calendar.', body: '', image: '3' },
-			{ title: 'Analyze your results and improve performance.', body: '', image: '4' },
-			{ title: 'Create your own avatars and speak any language.', body: '', image: '5' },
-			{ title: 'Build websites ready to publish.', body: '', image: '6' },
-			{ title: 'Edit photos, video, and audio.', body: '', image: '7' },
-			{ title: 'Analyze your market and find business opportunities.', body: '', image: '8' },
+			{
+				title: 'Generate quality image, video, and music.',
+				body: '',
+				image: '1',
+				imageAlt: 'Sample of image, video, and music generation in Kaiman',
+			},
+			{
+				title: 'Create ads specific to your brand.',
+				body: '',
+				image: '2',
+				imageAlt: 'Brand-specific ad creative generated in Kaiman',
+			},
+			{
+				title: 'Schedule campaigns on your networks with a calendar.',
+				body: '',
+				image: '3',
+				imageAlt: 'Campaign calendar for scheduling posts across social networks',
+			},
+			{
+				title: 'Analyze your results and improve performance.',
+				body: '',
+				image: '4',
+				imageAlt: 'Performance analytics dashboard with results and insights',
+			},
+			{
+				title: 'Create your own avatars and speak any language.',
+				body: '',
+				image: '5',
+				imageAlt: 'Custom avatar speaking in multiple languages',
+			},
+			{
+				title: 'Build websites ready to publish.',
+				body: '',
+				image: '6',
+				imageAlt: 'Website layout ready to publish from Kaiman',
+			},
+			{
+				title: 'Edit photos, video, and audio.',
+				body: '',
+				image: '7',
+				imageAlt: 'Photo, video, and audio editing tools in Kaiman',
+			},
+			{
+				title: 'Analyze your market and find business opportunities.',
+				body: '',
+				image: '8',
+				imageAlt: 'Market analysis view showing business opportunities',
+			},
 		],
 		categoriesTitle: 'Seven generation types:',
 		categories: [

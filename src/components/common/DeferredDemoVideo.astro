@@ -1,0 +1,64 @@
+---
+interface Props {
+	src: string;
+	poster: string;
+	class?: string;
+}
+
+const { src, poster, class: className } = Astro.props;
+---
+
+<video
+	data-deferred-video
+	data-src={src}
+	class={className}
+	poster={poster}
+	controls
+	muted
+	loop
+	playsinline
+	preload="none"
+></video>
+
+<script>
+	const videos = document.querySelectorAll<HTMLVideoElement>('video[data-deferred-video][data-src]');
+	if (videos.length) {
+		const activate = (video: HTMLVideoElement) => {
+			if (video.dataset.loaded === 'true') return;
+			const url = video.dataset.src;
+			if (!url) return;
+			const source = document.createElement('source');
+			source.src = url;
+			source.type = 'video/mp4';
+			video.appendChild(source);
+			video.load();
+			video.dataset.loaded = 'true';
+			void video.play().catch(() => {
+				/* autoplay may be blocked; controls remain */
+			});
+		};
+
+		const io = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (!entry.isIntersecting) return;
+					const video = entry.target;
+					if (video instanceof HTMLVideoElement) activate(video);
+					io.unobserve(entry.target);
+				});
+			},
+			{ rootMargin: '200px 0px', threshold: 0.15 },
+		);
+
+		videos.forEach((video) => {
+			io.observe(video);
+			video.addEventListener(
+				'play',
+				() => {
+					activate(video);
+				},
+				{ once: true },
+			);
+		});
+	}
+</script>

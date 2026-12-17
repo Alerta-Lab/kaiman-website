@@ -8,9 +8,9 @@
   },
   "scripts": {
     "dev": "astro dev",
-		"build": "astro build",
-		"build:pages": "node scripts/build-github-pages.mjs",
-		"preview": "astro preview",
+    "build": "astro build",
+    "build:pages": "node scripts/build-github-pages.mjs",
+    "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
     "test": "vitest run",
@@ -52,7 +52,8 @@
     "tailwindcss": "^4.3.3",
     "unified": "^11.0.5",
     "ws": "^8.22.1",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "sharp": "^0.35.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

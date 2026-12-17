@@ -1,6 +1,4 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import {
 	BarChart3,
 	Coins,
@@ -15,10 +13,13 @@ import {
 } from 'lucide-react';
 import { getLanding, getWireframe, type Locale } from '../../i18n';
 import { blogIndexPath, blogPostPath } from '../../lib/blog-paths';
+import { landingImage, landingImageMaybe } from '../../lib/landing-images';
 import { signupUrlForPlan } from '../../lib/plan-handoff';
 import { formatUsd, plans, planTerms, signupUrl } from '../../lib/plans';
 import { asset } from '../../lib/asset';
 import { listPublishedPosts } from '../../server/repositories/posts';
+import DeferredDemoVideo from '../common/DeferredDemoVideo.astro';
+import OptimizedImage from '../common/OptimizedImage.astro';
 import { PlanFinder } from '../plan/PlanFinder';
 import Button from '../ui/Button.astro';
 import Tooltip from '../ui/Tooltip.astro';
@@ -38,43 +39,40 @@ const demoPoster = asset(locale === 'en' ? '/video/demo-en-poster.jpg' : '/video
 const audienceIds = ['martinez', 'ana', 'carlos', 'sofia'] as const;
 type AudienceId = (typeof audienceIds)[number];
 
-const resolveAudienceAsset = (folder: 'stories' | 'features', id: AudienceId): string | null => {
-	const dir = path.join(process.cwd(), 'public/audiences', folder);
-	for (const ext of ['jpg', 'jpeg', 'png', 'webp'] as const) {
-		if (fs.existsSync(path.join(dir, `${id}.${ext}`))) {
-			return asset(`/audiences/${folder}/${id}.${ext}`);
-		}
-	}
-	return null;
-};
+const resolveAudienceAsset = (folder: 'stories' | 'features', id: AudienceId) =>
+	landingImageMaybe(
+		`audiences/${folder}/${id}.jpg`,
+		`audiences/${folder}/${id}.jpeg`,
+		`audiences/${folder}/${id}.png`,
+		`audiences/${folder}/${id}.webp`,
+	);
 
 /** Stories cards only — never reuse these in detail sections */
 const audienceStoryPhotos = Object.fromEntries(
 	audienceIds.map((id) => [id, resolveAudienceAsset('stories', id)]),
-) as Record<AudienceId, string | null>;
+) as Record<AudienceId, ReturnType<typeof resolveAudienceAsset>>;
 
-/** Detail sections — drop files in public/audiences/features/{id}.jpg|png */
+/** Detail sections — src/assets/audiences/features/{id}.jpg|png */
 const audienceFeaturePhotos = Object.fromEntries(
 	audienceIds.map((id) => [id, resolveAudienceAsset('features', id)]),
-) as Record<AudienceId, string | null>;
+) as Record<AudienceId, ReturnType<typeof resolveAudienceAsset>>;
 
-const resolveHeroOutput = (n: 1 | 2 | 3): string => {
-	const dir = path.join(process.cwd(), 'public/hero', locale);
-	for (const ext of ['jpg', 'jpeg', 'png', 'webp'] as const) {
-		if (fs.existsSync(path.join(dir, `output-${n}.${ext}`))) {
-			return asset(`/hero/${locale}/output-${n}.${ext}`);
-		}
-	}
-	const fallback = path.join(process.cwd(), 'public/hero/es');
-	for (const ext of ['jpg', 'jpeg', 'png', 'webp'] as const) {
-		if (fs.existsSync(path.join(fallback, `output-${n}.${ext}`))) {
-			return asset(`/hero/es/output-${n}.${ext}`);
-		}
-	}
-	return asset(`/hero/${locale}/output-${n}.jpg`);
+const resolveHeroOutput = (n: 1 | 2 | 3) => {
+	const localized = landingImageMaybe(
+		`hero/${locale}/output-${n}.jpg`,
+		`hero/${locale}/output-${n}.jpeg`,
+		`hero/${locale}/output-${n}.png`,
+		`hero/${locale}/output-${n}.webp`,
+	);
+	if (localized) return localized;
+	return landingImageMaybe(
+		`hero/es/output-${n}.jpg`,
+		`hero/es/output-${n}.png`,
+		`hero/es/output-${n}.webp`,
+	);
 };
 
-const heroOutputs = [1, 2, 3].map((n) => resolveHeroOutput(n as 1 | 2 | 3));
+const heroOutputs = [1, 2, 3].map((n) => resolveHeroOutput(n as 1 | 2 | 3)).filter(Boolean);
 
 const heroModes = [
 	{ id: 'image', label: wf.hero.modes.image, Icon: ImageIcon, active: true },
@@ -86,13 +84,16 @@ const heroModes = [
 	{ id: 'website', label: wf.hero.modes.website, Icon: Globe, active: false },
 ] as const;
 
-/** S3 compare — problem/01–03 (sin) · problem/04–06 (con); PNG con radio en asset */
+const originImage = landingImage('origin/main.png');
+const brandUnderstandingImage = landingImage('brand-understanding/main.png');
+
+/** S3 compare — problem/01–03 (sin) · problem/04–06 (con) */
 const problemWithout = ['01', '02', '03'].map((n, i) => ({
-	src: asset(`/problem/${n}.png`),
+	src: landingImage(`problem/${n}.png`),
 	alt: `${wf.problem.withoutAlt} ${i + 1}`,
 }));
 const problemWith = ['04', '05', '06'].map((n, i) => ({
-	src: asset(`/problem/${n}.png`),
+	src: landingImage(`problem/${n}.png`),
 	alt: `${wf.problem.withAlt} ${i + 1}`,
 }));
 const problemCompare = [
@@ -100,7 +101,7 @@ const problemCompare = [
 	{ label: wf.problem.withLabel, items: problemWith, accent: true },
 ] as const;
 
-/** Tools blitz — public/tools/{n}.png|.jpg */
+/** Tools blitz — src/assets/tools/{n}.png|.jpg */
 const toolImageExt: Record<string, 'jpg' | 'png'> = {
 	'1': 'jpg',
 	'2': 'jpg',
@@ -110,7 +111,7 @@ const toolImageExt: Record<string, 'jpg' | 'png'> = {
 };
 const toolItems = wf.tools.items.map((item) => ({
 	...item,
-	src: asset(`/tools/${item.image}.${toolImageExt[item.image] ?? 'png'}`),
+	src: landingImage(`tools/${item.image}.${toolImageExt[item.image] ?? 'png'}`),
 }));
 
 const shell = 'mx-auto w-full max-w-[1920px] px-8 sm:px-12 lg:px-20';
@@ -219,12 +220,14 @@ const gradientLabel =
 							{
 								heroOutputs.map((src) => (
 									<div class="aspect-[4/5] overflow-hidden rounded-xl border border-white/10 bg-ink">
-										<img
-											src={src}
+										<OptimizedImage
+											src={src!}
 											alt={wf.hero.outputAlt}
 											class="h-full w-full object-cover"
+											sizes="(max-width: 1024px) 30vw, 220px"
+											widths={[320, 640, 800]}
 											loading="eager"
-											decoding="async"
+											fetchpriority="high"
 										/>
 									</div>
 								))
@@ -240,18 +243,7 @@ const gradientLabel =
 	<section id="demo" class:list={[sectionY, 'scroll-mt-28', 'bg-white']}>
 		<div class:list={[shell, 'relative']}>
 			<div class="overflow-hidden rounded-2xl border border-black/10 bg-ink">
-				<video
-					class="aspect-video w-full object-cover"
-					poster={demoPoster}
-					controls
-					autoplay
-					muted
-					loop
-					playsinline
-					preload="auto"
-				>
-					<source src={demoVideo} type="video/mp4" />
-				</video>
+				<DeferredDemoVideo class="aspect-video w-full object-cover" src={demoVideo} poster={demoPoster} />
 			</div>
 		</div>
 	</section>
@@ -279,12 +271,11 @@ const gradientLabel =
 			</div>
 			<div class="flex flex-col gap-4">
 				<div class="overflow-hidden rounded-2xl border border-black/10 bg-white/40">
-					<img
-						src={asset('/origin/main.png')}
+					<OptimizedImage
+						src={originImage}
 						alt={wf.origin.imageAlt}
 						class="aspect-[16/10] h-auto w-full object-cover"
-						loading="lazy"
-						decoding="async"
+						sizes="(max-width: 1024px) 100vw, 50vw"
 					/>
 				</div>
 				<p class="text-sm text-pretty text-ink/65">{wf.origin.imageCaption}</p>
@@ -348,14 +339,13 @@ const gradientLabel =
 								<div class="flex min-h-0 flex-1 flex-col gap-2 sm:gap-2.5">
 									{group.items.map((item) => (
 										<div class="flex w-full items-center justify-center max-lg:aspect-[43/24] lg:min-h-0 lg:flex-1">
-											<img
+											<OptimizedImage
 												src={item.src}
 												alt={item.alt}
-												width="1600"
-												height="902"
+												widths={[320, 640, 960, 1280]}
+												sizes="(max-width: 1024px) 90vw, 28vw"
 												class="max-h-full max-w-full object-contain"
 												loading="lazy"
-												decoding="async"
 											/>
 										</div>
 									))}
@@ -379,12 +369,13 @@ const gradientLabel =
 					<p class={body}>{wf.brandKnowledge.body2}</p>
 				</div>
 				<div class="overflow-hidden rounded-2xl border border-white/10 bg-ink-200">
-					<img
-						src={asset('/brand-understanding/main.png')}
+					<OptimizedImage
+						src={brandUnderstandingImage}
 						alt={wf.brandKnowledge.resultAlt}
+						widths={[320, 640, 960, 1280]}
+						sizes="(max-width: 1024px) 100vw, 48vw"
 						class="h-auto w-full object-contain object-center"
 						loading="lazy"
-						decoding="async"
 					/>
 				</div>
 			</div>
@@ -429,12 +420,13 @@ const gradientLabel =
 							<div class="aspect-[4/3] overflow-hidden bg-[#18154E]">
 								{
 									audienceStoryPhotos[persona.id as AudienceId] ? (
-										<img
+										<OptimizedImage
 											src={audienceStoryPhotos[persona.id as AudienceId]!}
-											alt=""
+											alt={persona.imageAlt}
+											widths={[320, 640, 960]}
+											sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
 											class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
 											loading="lazy"
-											decoding="async"
 										/>
 									) : null
 								}
@@ -466,12 +458,13 @@ const gradientLabel =
 				<div class="overflow-hidden rounded-2xl border border-white/10 bg-[#01001E]">
 					{
 						audienceFeaturePhotos.martinez ? (
-							<img
+							<OptimizedImage
 								src={audienceFeaturePhotos.martinez}
 								alt={wf.professionals.imageAlt}
+								widths={[320, 640, 960, 1280]}
+								sizes="(max-width: 1024px) 100vw, 48vw"
 								class="aspect-video h-auto w-full object-cover object-top"
 								loading="lazy"
-								decoding="async"
 							/>
 						) : (
 							<div class="aspect-video w-full bg-[#01001E]" aria-hidden="true"></div>
@@ -500,12 +493,13 @@ const gradientLabel =
 				<div class="overflow-hidden rounded-2xl border border-black/10 bg-white">
 					{
 						audienceFeaturePhotos.ana ? (
-							<img
+							<OptimizedImage
 								src={audienceFeaturePhotos.ana}
 								alt={wf.products.imageAlt}
+								widths={[320, 640, 960, 1280]}
+								sizes="(max-width: 1024px) 100vw, 48vw"
 								class="aspect-video h-auto w-full object-cover"
 								loading="lazy"
-								decoding="async"
 							/>
 						) : (
 							<div class="aspect-video w-full bg-neutral-100" aria-hidden="true"></div>
@@ -546,12 +540,13 @@ const gradientLabel =
 				<div class="overflow-hidden rounded-2xl border border-white/10 bg-ink-200">
 					{
 						audienceFeaturePhotos.carlos ? (
-							<img
+							<OptimizedImage
 								src={audienceFeaturePhotos.carlos}
 								alt={wf.sellers.imageAlt}
+								widths={[320, 640, 960, 1280]}
+								sizes="(max-width: 1024px) 100vw, 48vw"
 								class="aspect-video h-auto w-full object-cover object-top"
 								loading="lazy"
-								decoding="async"
 							/>
 						) : (
 							<div class="aspect-video w-full bg-ink-200" aria-hidden="true"></div>
@@ -586,12 +581,13 @@ const gradientLabel =
 					<div class="overflow-hidden rounded-2xl border border-white/10 bg-[#18154E]">
 						{
 							audienceFeaturePhotos.sofia ? (
-								<img
+								<OptimizedImage
 									src={audienceFeaturePhotos.sofia}
 									alt={wf.coaches.imageAlt}
+									widths={[320, 640, 960, 1280]}
+									sizes="(max-width: 1024px) 100vw, 48vw"
 									class="aspect-video h-auto w-full object-cover object-top"
 									loading="lazy"
-									decoding="async"
 								/>
 							) : (
 								<div class="aspect-video w-full bg-[#18154E]" aria-hidden="true"></div>
@@ -633,14 +629,13 @@ const gradientLabel =
 					toolItems.map((item) => (
 						<article class="overflow-hidden rounded-2xl border border-white/10 bg-ink-200">
 							<div class="border-b border-white/10 bg-ink">
-								<img
+								<OptimizedImage
 									src={item.src}
-									alt=""
-									width="1600"
-									height="893"
+									alt={item.imageAlt}
+									widths={[320, 640, 960, 1280]}
+									sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
 									class="aspect-[43/24] h-auto w-full object-contain object-center"
 									loading="lazy"
-									decoding="async"
 								/>
 							</div>
 							<div class="p-5">

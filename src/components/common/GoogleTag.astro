@@ -1,7 +1,8 @@
 ---
 /**
  * Google tag (gtag.js) for Ads (AW-) + GA4 (G-), and optional Tag Manager (GTM-).
- * Head: scripts. Body: GTM noscript only.
+ * Scripts load after first interaction or idle — keeps the critical path clean.
+ * Head: deferred loader. Body: GTM noscript only.
  * @see https://developers.google.com/tag-platform/gtagjs
  */
 interface Props {
@@ -14,7 +15,6 @@ const adsId = import.meta.env.PUBLIC_GOOGLE_ADS_ID?.trim() ?? '';
 const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim() ?? '';
 const gtmId = import.meta.env.PUBLIC_GTM_ID?.trim() ?? '';
 
-/** Prefer dedicated Ads ID; allow a lone AW- value in PUBLIC_GA_MEASUREMENT_ID. */
 const googleAdsId = /^AW-/i.test(adsId) ? adsId : /^AW-/i.test(gaId) ? gaId : '';
 const ga4Id = /^G-/i.test(gaId) ? gaId : '';
 const tagManagerId = /^GTM-/i.test(gtmId) ? gtmId : /^GTM-/i.test(gaId) && !ga4Id && !googleAdsId ? gaId : '';
@@ -28,39 +28,76 @@ const linkerDomains = ['kaimanstudio.ai', 'app.kaimanstudio.ai'] as const;
 ---
 
 {
-	placement === 'head' && hasGtag ? (
-		<>
-			<script async src={`https://www.googletagmanager.com/gtag/js?id=${primaryGtagId}`}></script>
-			<script is:inline define:vars={{ gtagIds, linkerDomains }}>
-				window.dataLayer = window.dataLayer || [];
-				function gtag() {
-					dataLayer.push(arguments);
-				}
-				gtag('js', new Date());
-				for (const id of gtagIds) {
-					gtag('config', id, {
-						anonymize_ip: true,
-						linker: { domains: linkerDomains },
-					});
-				}
-			</script>
-		</>
-	) : null
-}
+	placement === 'head' && (hasGtag || hasGtm) ? (
+		<script is:inline define:vars={{ gtagIds, primaryGtagId, hasGtag, hasGtm, tagManagerId, linkerDomains }}>
+			(function () {
+				if (window.__kaimanTagsLoading || window.__kaimanTagsLoaded) return;
 
-{
-	placement === 'head' && hasGtm ? (
-		<script is:inline define:vars={{ tagManagerId }}>
-			(function (w, d, s, l, i) {
-				w[l] = w[l] || [];
-				w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-				var f = d.getElementsByTagName(s)[0],
-					j = d.createElement(s),
-					dl = l != 'dataLayer' ? '&l=' + l : '';
-				j.async = true;
-				j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-				f.parentNode.insertBefore(j, f);
-			})(window, document, 'script', 'dataLayer', tagManagerId);
+				function loadGtag() {
+					if (!hasGtag || !primaryGtagId) return;
+					window.dataLayer = window.dataLayer || [];
+					function gtag() {
+						dataLayer.push(arguments);
+					}
+					window.gtag = gtag;
+					gtag('js', new Date());
+					for (var i = 0; i < gtagIds.length; i++) {
+						gtag('config', gtagIds[i], {
+							anonymize_ip: true,
+							linker: { domains: linkerDomains },
+						});
+					}
+					var s = document.createElement('script');
+					s.async = true;
+					s.src = 'https://www.googletagmanager.com/gtag/js?id=' + primaryGtagId;
+					document.head.appendChild(s);
+				}
+
+				function loadGtm() {
+					if (!hasGtm || !tagManagerId) return;
+					(function (w, d, s, l, i) {
+						w[l] = w[l] || [];
+						w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+						var f = d.getElementsByTagName(s)[0],
+							j = d.createElement(s),
+							dl = l != 'dataLayer' ? '&l=' + l : '';
+						j.async = true;
+						j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+						f.parentNode.insertBefore(j, f);
+					})(window, document, 'script', 'dataLayer', tagManagerId);
+				}
+
+				function loadTags() {
+					if (window.__kaimanTagsLoaded || window.__kaimanTagsLoading) return;
+					window.__kaimanTagsLoading = true;
+					loadGtag();
+					loadGtm();
+					window.__kaimanTagsLoaded = true;
+					for (var e = 0; e < events.length; e++) {
+						window.removeEventListener(events[e], onInteract, interactOpts);
+					}
+				}
+
+				var events = ['scroll', 'click', 'keydown', 'touchstart', 'pointerdown'];
+				var interactOpts = { once: true, passive: true };
+				function onInteract() {
+					loadTags();
+				}
+				for (var i = 0; i < events.length; i++) {
+					window.addEventListener(events[i], onInteract, interactOpts);
+				}
+
+				if ('requestIdleCallback' in window) {
+					requestIdleCallback(
+						function () {
+							loadTags();
+						},
+						{ timeout: 4000 },
+					);
+				} else {
+					setTimeout(loadTags, 3500);
+				}
+			})();
 		</script>
 	) : null
 }

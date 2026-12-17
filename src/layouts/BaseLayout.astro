@@ -3,6 +3,7 @@ import '../styles/global.css';
 import GoogleTag from '../components/common/GoogleTag.astro';
 import type { Locale } from '../i18n';
 import { asset } from '../lib/asset';
+import { productionSiteOrigin } from '../lib/site-origin.mjs';
 
 interface Props {
 	locale: Locale;
@@ -15,6 +16,13 @@ interface Props {
 const { locale, title, description } = Astro.props;
 const canonical = Astro.props.canonical ?? new URL(Astro.url.pathname, Astro.site).toString();
 const { languagePaths } = Astro.props;
+const alternateEs = languagePaths
+	? new URL(languagePaths.es, Astro.site).toString()
+	: new URL(Astro.url.pathname.replace(/^\/(es|en)(?=\/|$)/, '/es'), Astro.site).toString();
+const alternateEn = languagePaths
+	? new URL(languagePaths.en, Astro.site).toString()
+	: new URL(Astro.url.pathname.replace(/^\/(es|en)(?=\/|$)/, '/en'), Astro.site).toString();
+const xDefaultHref = `${productionSiteOrigin}/es/`;
 const socialImage = 'https://cmylqqaypknpci5z.public.blob.vercel-storage.com/images/5f788c45-c0da-42ca-95b8-7f48eea5172d-kaiman-og.png';
 ---
 
@@ -25,11 +33,9 @@ const socialImage = 'https://cmylqqaypknpci5z.public.blob.vercel-storage.com/ima
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
-		{languagePaths && <>
-			<link rel="alternate" hreflang="es" href={new URL(languagePaths.es, Astro.site).toString()} />
-			<link rel="alternate" hreflang="en" href={new URL(languagePaths.en, Astro.site).toString()} />
-			<link rel="alternate" hreflang="x-default" href={new URL(languagePaths.es, Astro.site).toString()} />
-		</>}
+		<link rel="alternate" hreflang="es" href={alternateEs} />
+		<link rel="alternate" hreflang="en" href={alternateEn} />
+		<link rel="alternate" hreflang="x-default" href={xDefaultHref} />
 		<meta property="og:url" content={canonical} />
 		<meta property="og:locale" content={locale === 'es' ? 'es_419' : 'en_US'} />
 		<meta property="og:title" content={title} />
