@@ -3,6 +3,8 @@ import '../styles/global.css';
 import GoogleTag from '../components/common/GoogleTag.astro';
 import type { Locale } from '../i18n';
 import { cleanMetadataValue } from '../features/posts/metadata-values';
+import quicksand600 from '@fontsource/quicksand/files/quicksand-latin-600-normal.woff2?url';
+import spaceGrotesk600 from '@fontsource/space-grotesk/files/space-grotesk-latin-600-normal.woff2?url';
 
 interface Props {
 	title: string;
@@ -55,6 +57,8 @@ const socialImage = image ? new URL(image, Astro.site).toString() : defaultImage
 		{alternateEs && <link rel="alternate" hreflang="es" href={alternateEs} />}
 		{alternateEn && <link rel="alternate" hreflang="en" href={alternateEn} />}
 		<link rel="alternate" hreflang="x-default" href="https://www.kaimanstudio.ai/es/" />
+		<link rel="preload" href={quicksand600} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={spaceGrotesk600} as="font" type="font/woff2" crossorigin />
 		<meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
 		<meta property="og:type" content={type} />
 		<meta property="og:locale" content={locale === 'en' ? 'en_US' : 'es_419'} />

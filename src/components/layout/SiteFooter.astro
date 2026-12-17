@@ -3,11 +3,12 @@ import { ArrowUp, Mail, Phone } from 'lucide-react';
 import { SocialIcon } from 'react-social-icons';
 import { ChatOrb } from '../chat/ChatOrb';
 import { getLanding, type Locale } from '../../i18n';
-import { asset } from '../../lib/asset';
+import { landingImage } from '../../lib/landing-images';
 import { localeUrl } from '../../lib/locale-url';
 import { alertaUrl } from '../../lib/plans';
 import { officialSocialProfiles } from '../../lib/social-profiles';
 import { aboutPagePath } from '../../lib/about';
+import OptimizedImage from '../common/OptimizedImage.astro';
 
 interface Props {
 	locale: Locale;
@@ -17,6 +18,7 @@ const { locale } = Astro.props;
 const copy = getLanding(locale);
 const home = localeUrl(locale);
 const year = new Date().getFullYear();
+const logo = landingImage('brand/kaiman-logo.png');
 
 const productLinks = [
 	{ href: aboutPagePath(locale), label: copy.nav.menu },
@@ -45,12 +47,13 @@ const legalLinks = [
 	<div class="relative mx-auto flex w-full max-w-content flex-col gap-16 px-4 py-16 sm:px-6 sm:py-24">
 		<div class="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
 			<a href={home} class="flex shrink-0 items-center">
-				<img
-					src={asset('/brand/kaiman-logo.png')}
+				<OptimizedImage
+					src={logo}
 					alt={copy.meta.title}
-					width="175"
-					height="40"
+					widths={[280, 420, 560]}
+					sizes="(max-width: 640px) 200px, 280px"
 					class="h-30 w-auto"
+					loading="lazy"
 				/>
 			</a>
 		</div>
@@ -64,7 +67,7 @@ const legalLinks = [
 			<ArrowUp size={22} aria-hidden="true" />
 		</a>
 
-		<ChatOrb client:load locale={locale} copy={copy.chat} />
+		<ChatOrb client:idle locale={locale} copy={copy.chat} />
 
 		<div class="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 pt-12 sm:grid-cols-3 lg:grid-cols-4 lg:gap-12">
 			<div class="col-span-2 flex flex-col gap-3 sm:col-span-1">

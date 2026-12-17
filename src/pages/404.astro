@@ -1,14 +1,17 @@
 ---
 import { BookOpen, Home, Languages } from 'lucide-react';
 import GoogleTag from '../components/common/GoogleTag.astro';
+import OptimizedImage from '../components/common/OptimizedImage.astro';
 import Button from '../components/ui/Button.astro';
 import { asset } from '../lib/asset';
+import { landingImage } from '../lib/landing-images';
 import '../styles/global.css';
 
 const base = import.meta.env.BASE_URL || '/';
 const esHome = `${base}es/`;
 const enHome = `${base}en/`;
 const blogHome = `${base}es/blogs/`;
+const logo = landingImage('brand/kaiman-logo.png');
 ---
 
 <!doctype html>
@@ -40,12 +43,13 @@ const blogHome = `${base}es/blogs/`;
 				class="mx-auto flex max-w-content items-center justify-between gap-3 rounded-2xl border border-black-stroke bg-ink-100/80 px-4 py-2 backdrop-blur-md"
 			>
 				<a href={esHome} class="flex shrink-0 items-center" aria-label="Kaiman">
-					<img
-						src={asset('/brand/kaiman-logo.png')}
+					<OptimizedImage
+						src={logo}
 						alt="Kaiman"
-						width="140"
-						height="32"
+						widths={[140, 280, 420]}
+						sizes="140px"
 						class="h-8 w-auto"
+						loading="eager"
 					/>
 				</a>
 				<div class="flex items-center gap-2">

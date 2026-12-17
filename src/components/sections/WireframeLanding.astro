@@ -218,16 +218,16 @@ const gradientLabel =
 						</div>
 						<div class="grid grid-cols-3 gap-2.5 px-0.5 pb-0.5">
 							{
-								heroOutputs.map((src) => (
+								heroOutputs.map((src, index) => (
 									<div class="aspect-[4/5] overflow-hidden rounded-xl border border-white/10 bg-ink">
 										<OptimizedImage
 											src={src!}
 											alt={wf.hero.outputAlt}
 											class="h-full w-full object-cover"
 											sizes="(max-width: 1024px) 30vw, 220px"
-											widths={[320, 640, 800]}
-											loading="eager"
-											fetchpriority="high"
+											widths={[220, 320, 440]}
+											loading={index === 0 ? 'eager' : 'lazy'}
+											fetchpriority={index === 0 ? 'high' : 'auto'}
 										/>
 									</div>
 								))

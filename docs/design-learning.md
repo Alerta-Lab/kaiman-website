@@ -12,6 +12,13 @@ Living notes. Append a dated entry whenever visual direction, tokens, layout, or
 
 ## Entries
 
+### 2026-12-17 — Lighthouse perf (prod-oriented)
+
+- Logo header/footer/404 vía `src/assets/brand` + OptimizedImage (ya no PNG 2773px).
+- Hero: widths 220/320/440; `fetchpriority=high` solo en la 1ª.
+- ChatOrb `client:idle`; fuentes latin 400/600 Quicksand + 600 Space Grotesk + preload woff2.
+- Posters demo ~1100w JPEG.
+
 ### 2026-12-17 — Back-to-top fijo
 
 - Botón volver arriba: siempre `fixed` a la derecha, encima del ChatOrb. Se quitó el dock/animación al llegar al footer.
