@@ -297,10 +297,10 @@ const gradientLabel =
 		</div>
 	</section>
 
-	{/* S3b · Problem */}
+	{/* S3b · Problem — capped width so ultrawide doesn’t stretch the compare grid */}
 	<section id="problem" class:list={[sectionY, 'bg-white']}>
 		<div class:list={[shell, 'relative']}>
-			<div class="grid items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)] lg:gap-12">
+			<div class="mx-auto grid w-full max-w-6xl items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-stretch lg:gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]">
 				<div class="min-w-0">
 					<h2 class="font-display text-[clamp(1.65rem,3.4vw,2.75rem)] leading-[1.08] font-semibold tracking-tight text-balance text-ink">
 						{wf.problem.titleBefore}{' '}
@@ -322,13 +322,14 @@ const gradientLabel =
 					</ul>
 					<p class="mt-5 text-[0.95rem] leading-relaxed text-pretty text-ink/75 sm:text-base">{wf.problem.after}</p>
 				</div>
-				<div class="grid min-w-0 grid-cols-2 gap-x-6 gap-y-3 sm:gap-x-8 sm:gap-y-4 lg:h-0 lg:min-h-full lg:gap-x-10">
+				{/* h-0 + min-h-full: row height follows the text column; images flex into that box */}
+				<div class="grid min-w-0 grid-cols-2 gap-3 sm:gap-3 lg:h-0 lg:min-h-full lg:gap-3.5">
 					{
 						problemCompare.map((group) => (
-							<figure class="flex min-h-0 min-w-0 flex-col">
+							<figure class="flex h-full min-h-0 min-w-0 flex-col gap-2 sm:gap-2.5">
 								<p
 									class:list={[
-										'mb-2.5 shrink-0 text-center font-display text-lg font-semibold tracking-tight sm:text-xl',
+										'shrink-0 text-center font-display text-base font-semibold tracking-tight sm:text-lg',
 										group.accent
 											? 'bg-[linear-gradient(90deg,#00cfff_0%,#7149fb_100%)] text-gradient'
 											: 'text-ink/80',
@@ -336,17 +337,19 @@ const gradientLabel =
 								>
 									{group.label}
 								</p>
-								<div class="flex min-h-0 flex-1 flex-col gap-2 sm:gap-2.5">
+								<div class="flex min-h-0 min-w-0 flex-col gap-2 sm:gap-2.5 lg:flex-1 lg:justify-between">
 									{group.items.map((item) => (
-										<div class="flex w-full items-center justify-center max-lg:aspect-[43/24] lg:min-h-0 lg:flex-1">
-											<OptimizedImage
-												src={item.src}
-												alt={item.alt}
-												widths={[320, 640, 960, 1280]}
-												sizes="(max-width: 1024px) 90vw, 28vw"
-												class="max-h-full max-w-full object-contain"
-												loading="lazy"
-											/>
+										<div class="flex min-h-0 min-w-0 items-center justify-center max-lg:aspect-[43/24] lg:min-h-0 lg:flex-1">
+											<div class="max-h-full w-full max-w-full overflow-hidden rounded-xl bg-transparent shadow-[0_8px_24px_rgba(1,0,30,0.08)]">
+												<OptimizedImage
+													src={item.src}
+													alt={item.alt}
+													widths={[320, 480, 640]}
+													sizes="(max-width: 1024px) 45vw, 240px"
+													class="mx-auto block h-auto max-h-full w-full bg-transparent object-contain lg:w-auto lg:max-w-full"
+													loading="lazy"
+												/>
+											</div>
 										</div>
 									))}
 								</div>

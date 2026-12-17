@@ -12,6 +12,11 @@ Living notes. Append a dated entry whenever visual direction, tokens, layout, or
 
 ## Entries
 
+### 2026-12-17 — Problem compare: altura = texto
+
+- Columna derecha `lg:h-0 lg:min-h-full` (altura = caja del copy). Las 3 imágenes por columna con `flex-1` + `object-contain` (sin recortar aspect ratio).
+- Ultrawide: composición `max-w-6xl` + columna imágenes `max 28–30rem` para no estirar el hueco texto/grid.
+
 ### 2026-12-17 — Lighthouse perf (prod-oriented)
 
 - Logo header/footer/404 vía `src/assets/brand` + OptimizedImage (ya no PNG 2773px).
