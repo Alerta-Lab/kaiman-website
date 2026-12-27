@@ -1,4 +1,4 @@
-import { AudioLines, Clapperboard, Globe, Image, Presentation, ScrollText } from 'lucide-react';
+import { AudioLines, Clapperboard, Image, ScrollText } from 'lucide-react';
 import { useId, useMemo, useState, type ReactNode } from 'react';
 import type { LandingCopy } from '../../i18n/locales/es/landing';
 import { signupUrlForPlan, writePlanCookie } from '../../lib/plan-handoff';
@@ -14,8 +14,6 @@ const limits = {
 	video: 60,
 	script: 80,
 	audioMinutes: 120,
-	presentation: 80,
-	website: 12,
 };
 
 function Slider({
@@ -77,16 +75,12 @@ export function PlanFinder({ copy, planNames }: PlanFinderProps) {
 	const [video, setVideo] = useState(10);
 	const [script, setScript] = useState(5);
 	const [audioMinutes, setAudioMinutes] = useState(20);
-	const [presentation, setPresentation] = useState(10);
-	const [website, setWebsite] = useState(4);
 
 	const credits =
 		image * pieceCredits.image +
 		video * pieceCredits.video +
 		script * pieceCredits.script +
-		audioMinutes * pieceCredits.creditsPerAudioMinute +
-		presentation * pieceCredits.presentation +
-		website * pieceCredits.website;
+		audioMinutes * pieceCredits.creditsPerAudioMinute;
 	const planId = recommendPlan(credits, billingCycle);
 	const plan = plans.find((item) => item.id === planId);
 	const href = signupUrlForPlan(planId);
@@ -151,23 +145,6 @@ export function PlanFinder({ copy, planNames }: PlanFinderProps) {
 					onChange={setAudioMinutes}
 					unit={copy.minutes}
 					icon={<AudioLines size={16} className="text-feature-audio" aria-hidden="true" />}
-				/>
-				<Slider
-					id="pieces-presentation"
-					label={copy.presentation}
-					value={presentation}
-					max={limits.presentation}
-					onChange={setPresentation}
-					unit={copy.slides}
-					icon={<Presentation size={16} className="text-feature-presentation" aria-hidden="true" />}
-				/>
-				<Slider
-					id="pieces-website"
-					label={copy.website}
-					value={website}
-					max={limits.website}
-					onChange={setWebsite}
-					icon={<Globe size={16} className="text-primary-300" aria-hidden="true" />}
 				/>
 			</div>
 

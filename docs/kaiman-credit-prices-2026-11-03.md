@@ -1,5 +1,7 @@
 # Precios en créditos Kaiman por herramienta activa
 
+> **Documento histórico, ya no vigente.** Estas tarifas corresponden a la versión anterior de Kaiman. Para la calculadora pública se usan las tarifas de app.kaimanstudio.ai al 2026-12-27, reflejadas en `src/lib/plans.ts`.
+
 **Fecha:** 2026-11-03
 **Fuente:** `POST /api/pricing/calculate` del backend real (`wizard-ai-api.com`), cuenta LUMERA (cuenta 4).
 **Alcance:** solo las herramientas visibles hoy en la UI. La lista sale de [`lib/active-feature-pricing.ts`](../lib/active-feature-pricing.ts) y de los otros componentes que cotizan (Topaz, HeyGen, Website, Análisis de video y Director).

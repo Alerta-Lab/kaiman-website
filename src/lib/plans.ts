@@ -3,7 +3,7 @@ export const plans = [
 	{
 		id: 'start',
 		monthlyUsd: 49,
-		credits: 500,
+		credits: 4900,
 		seats: 1,
 		storageGb: 1,
 		brands: 1,
@@ -11,7 +11,7 @@ export const plans = [
 	{
 		id: 'pro',
 		monthlyUsd: 99,
-		credits: 1500,
+		credits: 9900,
 		seats: 3,
 		storageGb: 3,
 		brands: 3,
@@ -19,7 +19,7 @@ export const plans = [
 	{
 		id: 'scale',
 		monthlyUsd: 199,
-		credits: 3300,
+		credits: 19900,
 		seats: 5,
 		storageGb: 5,
 		brands: 5,
@@ -41,30 +41,26 @@ export function planTerms(plan: Plan, cycle: BillingCycle = 'monthly') {
 
 /** One-time credit packs from the platform billing catalog. */
 export const creditPacks = [
-	{ id: 'xs', credits: 100, usd: 19.99 },
-	{ id: 's', credits: 250, usd: 49.99 },
-	{ id: 'm', credits: 500, usd: 89.99 },
-	{ id: 'l', credits: 1000, usd: 169.99 },
-	{ id: 'xl', credits: 2500, usd: 399.99 },
+	{ id: 'xs', credits: 1500, usd: 19.99 },
+	{ id: 's', credits: 4000, usd: 49.99 },
+	{ id: 'm', credits: 7500, usd: 89.99 },
+	{ id: 'l', credits: 15000, usd: 169.99 },
+	{ id: 'xl', credits: 38000, usd: 399.99 },
 ] as const;
 
 /**
  * Approximate weights for the monthly piece estimator (1 slider step = 1 billed unit).
- * Source: docs/kaiman-credit-prices-2026-11-03.md (API pricing, 2026-11-03).
- * Image: image_generator 1K/2K = 4.
- * Video: text/image_to_video 8 s = 25 (1 + 3/s).
- * Script: ai_script_video_generator = 1.
- * Audio: text_to_speech = 6 per started minute.
- * Presentation: gamma_generate without AI images = 9 per slide.
- * Website: landing_page = 26.
+ * Source: app.kaimanstudio.ai rates as of 2026-12-27.
+ * Image: 16 credits.
+ * Video: 252 credits per 5-second video.
+ * Script: approximately 16 credits.
+ * Audio: approximately 22 credits per minute.
  */
 export const pieceCredits = {
-	image: 4,
-	video: 25,
-	script: 1,
-	presentation: 9,
-	website: 26,
-	creditsPerAudioMinute: 6,
+	image: 16,
+	video: 252,
+	script: 16,
+	creditsPerAudioMinute: 22,
 } as const;
 
 export const signupUrl = 'https://app.kaimanstudio.ai/auth/register';

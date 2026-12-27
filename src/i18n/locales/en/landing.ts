@@ -362,18 +362,15 @@ export const landing = {
 		perYear: 'per year',
 		title: 'How many pieces do you need each month?',
 		intro:
-			'Enter images, video clips, scripts, audio minutes, slides, and websites. The result is an approximate estimate of credits and of the plan that could cover that volume.',
+			'Enter images, video clips, scripts, and audio minutes. The result is an approximate estimate of credits and of the plan that could cover that volume.',
 		disclaimer:
 			'This estimate is approximate and can vary by tool, the real length of each piece, and current prices on the platform.',
 		image: 'Images',
 		video: 'Video',
 		script: 'Scripts',
 		audio: 'Audio',
-		presentation: 'Presentations',
-		website: 'Websites',
 		minutes: 'minutes',
-		clips: 'clips (8 s)',
-		slides: 'slides',
+		clips: 'clips (5 s)',
 		decrease: 'Decrease',
 		increase: 'Increase',
 		videoLength: 'Reference video length',
@@ -489,7 +486,7 @@ export const landing = {
 			},
 			{
 				q: 'How do credits work?',
-				a: 'Credits are the platform’s unit of use. A generated image at 1K or 2K uses about 4 credits. An 8 s video (text or image to video) uses about 25. Text to speech uses 6 credits per started minute. A video script uses 1 credit. Exact usage depends on the tool and the options you choose.',
+				a: "Credits are the platform's unit of use. An image uses 16 credits and a 5-second video uses 252. One minute of voice uses about 22 and a script about 16. Exact usage depends on the tool and the options you choose, and you always see it before generating.",
 			},
 			{
 				q: 'Can I manage more than one brand or business from my account?',

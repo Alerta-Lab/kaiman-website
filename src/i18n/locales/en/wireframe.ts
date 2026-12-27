@@ -427,7 +427,7 @@ export const wireframe = {
 			},
 			{
 				q: 'How do credits work?',
-				a: 'Credits are used when you run Kaiman’s creation features. Usage depends on the feature and options you choose. Your free trial includes 300 credits to explore the platform for 14 days.',
+				a: "Credits are the platform's unit of use. An image uses 16 credits and a 5-second video uses 252. One minute of voice uses about 22 and a script about 16. Exact usage depends on the tool and the options you choose, and you always see it before generating.",
 			},
 			{
 				q: 'Can I manage more than one brand or business from my account?',

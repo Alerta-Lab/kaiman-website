@@ -429,7 +429,7 @@ export const wireframe = {
 			},
 			{
 				q: '¿Cómo funcionan los créditos?',
-				a: 'Los créditos se utilizan al ejecutar las funciones de creación de Kaiman. El consumo depende de la función y de las opciones que elijas. Tu prueba gratis incluye 300 créditos para explorar la plataforma durante 14 días.',
+				a: 'Los créditos son la unidad de uso de la plataforma. Una imagen usa 16 créditos y un video de 5 segundos usa 252. Un minuto de voz usa alrededor de 22 y un guion, alrededor de 16. El consumo exacto depende de la herramienta y de las opciones elegidas, y siempre lo ves antes de generar.',
 			},
 			{
 				q: '¿Puedo manejar más de una marca o negocio desde mi cuenta?',

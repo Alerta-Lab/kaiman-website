@@ -361,18 +361,15 @@ export const landing = {
 		perYear: 'al año',
 		title: '¿Cuántas piezas necesitas al mes?',
 		intro:
-			'Indica imágenes, clips de video, guiones, minutos de audio, slides y websites. El resultado es una estimación aproximada de créditos y del plan que podría cubrir ese volumen.',
+			'Indica imágenes, clips de video, guiones y minutos de audio. El resultado es una estimación aproximada de créditos y del plan que podría cubrir ese volumen.',
 		disclaimer:
 			'Esta medida es aproximada y puede variar según la herramienta, la duración real de cada pieza y los precios vigentes en la plataforma.',
 		image: 'Imágenes',
 		video: 'Video',
 		script: 'Guiones',
 		audio: 'Audio',
-		presentation: 'Presentaciones',
-		website: 'Websites',
 		minutes: 'minutos',
-		clips: 'clips (8 s)',
-		slides: 'slides',
+		clips: 'clips (5 s)',
 		decrease: 'Restar',
 		increase: 'Sumar',
 		videoLength: 'Duración de referencia del video',
@@ -488,7 +485,7 @@ export const landing = {
 			},
 			{
 				q: '¿Cómo funcionan los créditos?',
-				a: 'Los créditos son la unidad de uso de la plataforma. Una imagen generada en 1K o 2K usa alrededor de 4 créditos. Un video de 8 s (texto o imagen a video) usa alrededor de 25. Texto a voz usa 6 créditos por minuto iniciado. Un guion de video usa 1 crédito. El consumo exacto depende de la herramienta y de las opciones elegidas.',
+				a: 'Los créditos son la unidad de uso de la plataforma. Una imagen usa 16 créditos y un video de 5 segundos usa 252. Un minuto de voz usa alrededor de 22 y un guion, alrededor de 16. El consumo exacto depende de la herramienta y de las opciones elegidas, y siempre lo ves antes de generar.',
 			},
 			{
 				q: '¿Puedo manejar más de una marca o negocio desde mi cuenta?',
