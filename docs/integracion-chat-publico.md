@@ -34,13 +34,14 @@ La respuesta es `Cache-Control: no-store`. Los errores son JSON con `error` y `c
 | 400, 413, 415 | `invalid_request` | Indicar que revise el mensaje. |
 | 429 | `rate_limited` | Indicar que espere; respetar `Retry-After` si está presente. |
 | 502 | `upstream_unavailable` o `invalid_upstream_response` | Informar que el chat no está disponible y permitir reintentar. |
+| 503 | `upstream_unavailable` | El servicio de Kaiman 2.0 no está disponible (apagado, sin modelo o tope diario). Informar y permitir reintentar. |
 | 504 | `timeout` | Informar la demora y permitir reintentar manualmente. |
 
-No reintentar automáticamente: el servidor no puede saber si una petición que agotó el tiempo fue procesada. El intermediario no proporciona una protección propia de cuota distribuida; el límite del backend podría aplicarse a la IP compartida del servidor. Confirmar con backend el alcance y la configuración del rate limit antes de lanzar a producción.
+No reintentar automáticamente: el servidor no puede saber si una petición que agotó el tiempo fue procesada. El intermediario reenvía la IP del visitante en `X-Kaiman-Visitor` para que el límite por visitante de Kaiman 2.0 no agrupe a todos detrás de la IP de Vercel.
 
 ## Configuración del servidor
 
-La ruta llama a `https://wizard-ai-api.com/api/public/kaiman/chat`. Si el backend activa una clave, configurar `KAIMAN_PUBLIC_CHAT_API_KEY` como secreto del servidor; se envía mediante `X-Kaiman-Public-Chat-Key`. No exponerla al navegador ni usar `OPENAI_API_KEY` para este servicio. Una clave inválida o un error de autorización del backend se traduce en 502 sin revelar detalles.
+La ruta llama a `KAIMAN_PUBLIC_CHAT_URL`, o a `https://app.kaimanstudio.ai/api/public/kaiman/chat` si esa variable no está definida. Configurar `KAIMAN_PUBLIC_CHAT_KEY` como secreto del servidor; se envía mediante `X-Kaiman-Public-Chat-Key` y debe coincidir con la clave del host de Kaiman 2.0. Si el nombre nuevo no está definido, el proxy acepta `KAIMAN_PUBLIC_CHAT_API_KEY`. No exponer la clave al navegador ni usar `OPENAI_API_KEY` para este servicio. Una clave inválida o un error de autorización del backend se traduce en 502 sin revelar detalles. Un 503 del backend se reenvía como 503.
 
 ## Estado y pendientes
 

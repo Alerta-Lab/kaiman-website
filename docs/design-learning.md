@@ -12,6 +12,18 @@ Living notes. Append a dated entry whenever visual direction, tokens, layout, or
 
 ## Entries
 
+### 2026-12-28 — Chat público hacia Kaiman 2.0
+
+- El proxy `POST /api/public/chat` deja de apuntar a `wizard-ai-api.com`. Usa `KAIMAN_PUBLIC_CHAT_URL` (por defecto `https://app.kaimanstudio.ai/api/public/kaiman/chat`) y reenvía la IP del visitante en `X-Kaiman-Visitor`.
+- El popup del frontend no cambia. La clave sigue solo en el servidor (`KAIMAN_PUBLIC_CHAT_KEY`).
+
+### 2026-12-28 — Landing Kaiman 2.0: planes, copy y capturas
+
+- `#planes` y `#piezas` pasan a ir justo después del hero. Se conservan `#planes` y el ancla `#pricing`.
+- En planes: nota de vencimiento de créditos, paquetes Boost (no vencen) y almacenamiento extra mensual. El lenguaje visual de cards `#18154E` sobre blanco se mantiene.
+- Copy ES/EN: se retiran sitios web, presentaciones, LinkedIn/YouTube como canales de publicación y búsqueda de influencers. Programación en Meta y TikTok queda como Próximamente / Coming soon.
+- Capturas reales de Kaiman 2.0: Informes (`tools/4.png`), Biblioteca multimedia (`tools/6.png`) y Tu marca (`brand-understanding/main.png`). Videos demo intactos.
+
 ### 2026-12-17 — Problem compare: altura = texto
 
 - Columna derecha `lg:h-0 lg:min-h-full` (altura = caja del copy). Las 3 imágenes por columna con `flex-1` + `object-contain` (sin recortar aspect ratio).

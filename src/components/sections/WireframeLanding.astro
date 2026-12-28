@@ -3,10 +3,8 @@ import {
 	BarChart3,
 	Coins,
 	FileText,
-	Globe,
 	HardDrive,
 	Image as ImageIcon,
-	Presentation,
 	Users,
 	Video,
 	Volume2,
@@ -15,7 +13,7 @@ import { getLanding, getWireframe, type Locale } from '../../i18n';
 import { blogIndexPath, blogPostPath } from '../../lib/blog-paths';
 import { landingImage, landingImageMaybe } from '../../lib/landing-images';
 import { signupUrlForPlan } from '../../lib/plan-handoff';
-import { formatUsd, plans, planTerms, signupUrl } from '../../lib/plans';
+import { creditPacks, formatUsd, plans, planTerms, signupUrl, storageAddons } from '../../lib/plans';
 import { asset } from '../../lib/asset';
 import { listPublishedPosts } from '../../server/repositories/posts';
 import DeferredDemoVideo from '../common/DeferredDemoVideo.astro';
@@ -78,10 +76,8 @@ const heroModes = [
 	{ id: 'image', label: wf.hero.modes.image, Icon: ImageIcon, active: true },
 	{ id: 'analysis', label: wf.hero.modes.analysis, Icon: BarChart3, active: false },
 	{ id: 'audio', label: wf.hero.modes.audio, Icon: Volume2, active: false },
-	{ id: 'presentation', label: wf.hero.modes.presentation, Icon: Presentation, active: false },
 	{ id: 'script', label: wf.hero.modes.script, Icon: FileText, active: false },
 	{ id: 'video', label: wf.hero.modes.video, Icon: Video, active: false },
-	{ id: 'website', label: wf.hero.modes.website, Icon: Globe, active: false },
 ] as const;
 
 const originImage = landingImage('origin/main.png');
@@ -239,7 +235,138 @@ const gradientLabel =
 		</div>
 	</section>
 
-	{/* S2 · Demo */}
+	{/* S2 · Pricing */}
+	<section id="planes" class:list={[sectionY, 'scroll-mt-28', 'bg-white']}>
+		<div class:list={[shell, 'relative']}>
+			<h2 id="pricing" class="mx-auto w-fit scroll-mt-28 text-center font-display text-[clamp(1.65rem,3.4vw,2.75rem)] leading-[1.08] font-semibold tracking-tight text-balance bg-[linear-gradient(90deg,#18154E_0%,#3730B4_100%)] text-gradient">
+				{copy.plans.title}
+			</h2>
+			<p class="mx-auto mt-4 max-w-3xl text-center text-[0.95rem] leading-relaxed text-pretty text-ink/75 sm:text-base">
+				{copy.plans.intro}
+			</p>
+			<ul class="mt-11 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				{
+					plans.map((plan) => (
+						<li class="flex h-full min-w-0 flex-col gap-3 rounded-2xl border border-white/10 bg-[#18154E] p-5 max-lg:last:odd:col-span-full sm:p-6 lg:p-7">
+							<p class="font-display text-2xl font-semibold text-white">{copy.plans.names[plan.id]}</p>
+							<p class="font-display text-4xl font-semibold text-white">
+								{formatUsd(plan.monthlyUsd)}
+								<span class="text-base font-semibold text-white/70"> {copy.plans.perMonth}</span>
+							</p>
+							<p class="text-sm font-semibold text-primary-200">{copy.plans.annualOffer.replace('{price}', formatUsd(planTerms(plan, 'annual').priceUsd)).replace('{credits}', planTerms(plan, 'annual').creditsPerMonth.toLocaleString('en-US'))}</p>
+							<ul class="flex flex-col gap-1.5 text-sm text-white">
+								<li>
+									<Tooltip content={copy.plans.creditsTip}>
+										<span class="inline-flex items-center gap-2">
+											<Coins size={16} aria-hidden="true" className="shrink-0 text-primary-300" />
+											{plan.credits.toLocaleString('en-US')} {copy.plans.credits}
+										</span>
+									</Tooltip>
+								</li>
+								<li>
+									<Tooltip content={copy.plans.seatsTip}>
+										<span class="inline-flex items-center gap-2">
+											<Users size={16} aria-hidden="true" className="shrink-0 text-primary-300" />
+											{plan.seats} {plan.seats === 1 ? copy.plans.seat : copy.plans.seats}
+										</span>
+									</Tooltip>
+								</li>
+								<li>
+									<Tooltip content={copy.plans.storageTip}>
+										<span class="inline-flex items-center gap-2">
+											<HardDrive size={16} aria-hidden="true" className="shrink-0 text-primary-300" />
+											{plan.storageGb} {copy.plans.storage}
+										</span>
+									</Tooltip>
+								</li>
+							</ul>
+							<p class="flex-1 text-sm text-pretty text-white">{copy.plans.blurbs[plan.id]}</p>
+							<div class="mt-auto pt-4">
+								<Button
+									href={signupUrlForPlan(plan.id)}
+									plan={plan.id}
+									class="w-full min-w-0 [&_.k-btn-l]:min-w-0 [&_.k-btn-l]:flex-1 [&_.k-btn-l]:justify-center [&_.k-btn-l]:px-3 sm:[&_.k-btn-l]:px-4 lg:[&_.k-btn-l]:px-[1.35rem]"
+								>
+									{copy.plans.cta}
+								</Button>
+							</div>
+						</li>
+					))
+				}
+			</ul>
+			<p class="mt-4 text-sm text-ink/75">{copy.plans.annualDetails}</p>
+			<p class="mt-3 text-sm text-pretty text-ink/75">{copy.plans.expirationNote}</p>
+			<div class="mt-4 rounded-2xl border border-white/10 bg-[#18154E] p-5 sm:p-6 lg:p-7">
+				<h3 class="font-display text-2xl font-semibold text-white">{copy.plans.names.enterprise}</h3>
+				<div class="mt-4 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+					<p class="min-w-0 flex-1 text-pretty text-white lg:max-w-[38rem]">
+						{copy.plans.blurbs.enterprise}
+					</p>
+					<div class="flex w-full shrink-0 items-center lg:w-auto lg:justify-center">
+						<Button
+							href={`mailto:${copy.footer.email}`}
+							plan="enterprise"
+							class="w-full min-w-0 lg:w-auto [&_.k-btn-l]:flex-1 [&_.k-btn-l]:justify-center [&_.k-btn-l]:px-4 lg:[&_.k-btn-l]:px-10"
+						>
+							{copy.plans.enterpriseCta}
+						</Button>
+					</div>
+				</div>
+			</div>
+			<div class="mt-10">
+				<h3 class="font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">{copy.plans.packsTitle}</h3>
+				<p class="mt-2 text-sm text-pretty text-ink/75 sm:text-base">{copy.plans.packsNote}</p>
+				<ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+					{
+						creditPacks.map((pack) => (
+							<li class="rounded-2xl border border-white/10 bg-[#18154E] p-4 sm:p-5">
+								<p class="font-display text-base font-semibold text-white">{copy.plans.packNames[pack.id]}</p>
+								<p class="mt-2 font-display text-2xl font-semibold text-white">{formatUsd(pack.usd)}</p>
+								<p class="mt-1 text-sm text-primary-200">
+									{pack.credits.toLocaleString('en-US')} {copy.plans.credits}
+								</p>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+			<div class="mt-10">
+				<h3 class="font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">{copy.plans.storageAddonsTitle}</h3>
+				<p class="mt-2 text-sm text-pretty text-ink/75 sm:text-base">{copy.plans.storageAddonsNote}</p>
+				<ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+					{
+						storageAddons.map((addon) => (
+							<li class="rounded-2xl border border-white/10 bg-[#18154E] p-4 sm:p-5">
+								<p class="font-display text-base font-semibold text-white">
+									{addon.gb} {copy.plans.storageAddonUnit}
+								</p>
+								<p class="mt-2 font-display text-2xl font-semibold text-white">
+									{formatUsd(addon.monthlyUsd)}
+									<span class="text-sm font-semibold text-white/70"> {copy.plans.perMonthShort}</span>
+								</p>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	{/* Piezas al mes */}
+	<section id="piezas" class:list={[sectionY, 'scroll-mt-28', band, hairline]}>
+		<div class:list={[shell, 'relative']}>
+			<h2 class={h2}>{copy.finder.title}</h2>
+			<p class={lead}>{copy.finder.intro}</p>
+			<p class="mt-4 w-full rounded-xl border border-primary/30 bg-primary-900/20 px-4 py-3 text-sm font-semibold text-pretty text-primary-200">
+				{copy.finder.disclaimer}
+			</p>
+			<div class="mt-8">
+				<PlanFinder client:visible copy={copy.finder} planNames={copy.plans.names} />
+			</div>
+		</div>
+	</section>
+
+	{/* S3 · Demo */}
 	<section id="demo" class:list={[sectionY, 'scroll-mt-28', 'bg-white']}>
 		<div class:list={[shell, 'relative']}>
 			<div class="overflow-hidden rounded-2xl border border-black/10 bg-ink">
@@ -642,7 +769,16 @@ const gradientLabel =
 								/>
 							</div>
 							<div class="p-5">
-								<p class="font-display text-lg leading-snug font-semibold text-white sm:text-xl">{item.title}</p>
+								<div class="flex flex-wrap items-start justify-between gap-2">
+									<p class="font-display text-lg leading-snug font-semibold text-white sm:text-xl">{item.title}</p>
+									{
+										'comingSoon' in item && item.comingSoon ? (
+											<span class="rounded-full border border-primary/40 bg-primary/15 px-2.5 py-1 text-xs font-semibold tracking-tight text-primary-200">
+												{wf.tools.comingSoon}
+											</span>
+										) : null
+									}
+								</div>
 								{item.body ? <p class="mt-2 text-sm text-pretty text-neutral-300 sm:text-[0.95rem]">{item.body}</p> : null}
 							</div>
 						</article>
@@ -653,10 +789,10 @@ const gradientLabel =
 				<p class="mb-5 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
 					{wf.tools.categoriesTitle}
 				</p>
-				<div class="grid w-full grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+				<div class="grid w-full grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
 					{
 						wf.tools.categories.map((cat) => (
-							<span class="flex items-center justify-center rounded-lg border border-white px-3 py-2.5 text-center font-display text-xs font-semibold tracking-tight text-balance text-white last:col-span-2 sm:text-sm sm:last:col-span-3 md:last:col-span-1">
+							<span class="flex items-center justify-center rounded-lg border border-white px-3 py-2.5 text-center font-display text-xs font-semibold tracking-tight text-balance text-white last:col-span-2 sm:text-sm sm:last:col-span-1">
 								{cat.label}
 							</span>
 						))
@@ -735,100 +871,6 @@ const gradientLabel =
 						<p class="mt-2 text-sm text-primary-100">{wf.value.rightNote}</p>
 					</div>
 				</div>
-			</div>
-		</div>
-	</section>
-
-	{/* S11 · Pricing */}
-	<section id="planes" class:list={[sectionY, 'scroll-mt-28', 'bg-white']}>
-		<div class:list={[shell, 'relative']}>
-			<h2 class="mx-auto w-fit text-center font-display text-[clamp(1.65rem,3.4vw,2.75rem)] leading-[1.08] font-semibold tracking-tight text-balance bg-[linear-gradient(90deg,#18154E_0%,#3730B4_100%)] text-gradient">
-				{copy.plans.title}
-			</h2>
-			<p class="mx-auto mt-4 max-w-3xl text-center text-[0.95rem] leading-relaxed text-pretty text-ink/75 sm:text-base">
-				{copy.plans.intro}
-			</p>
-			<ul class="mt-11 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
-				{
-					plans.map((plan) => (
-						<li class="flex h-full min-w-0 flex-col gap-3 rounded-2xl border border-white/10 bg-[#18154E] p-5 max-lg:last:odd:col-span-full sm:p-6 lg:p-7">
-							<p class="font-display text-2xl font-semibold text-white">{copy.plans.names[plan.id]}</p>
-							<p class="font-display text-4xl font-semibold text-white">
-								{formatUsd(plan.monthlyUsd)}
-								<span class="text-base font-semibold text-white/70"> {copy.plans.perMonth}</span>
-							</p>
-							<p class="text-sm font-semibold text-primary-200">{copy.plans.annualOffer.replace('{price}', formatUsd(planTerms(plan, 'annual').priceUsd)).replace('{credits}', planTerms(plan, 'annual').creditsPerMonth.toLocaleString('en-US'))}</p>
-							<ul class="flex flex-col gap-1.5 text-sm text-white">
-								<li>
-									<Tooltip content={copy.plans.creditsTip}>
-										<span class="inline-flex items-center gap-2">
-											<Coins size={16} aria-hidden="true" className="shrink-0 text-primary-300" />
-											{plan.credits.toLocaleString('en-US')} {copy.plans.credits}
-										</span>
-									</Tooltip>
-								</li>
-								<li>
-									<Tooltip content={copy.plans.seatsTip}>
-										<span class="inline-flex items-center gap-2">
-											<Users size={16} aria-hidden="true" className="shrink-0 text-primary-300" />
-											{plan.seats} {plan.seats === 1 ? copy.plans.seat : copy.plans.seats}
-										</span>
-									</Tooltip>
-								</li>
-								<li>
-									<Tooltip content={copy.plans.storageTip}>
-										<span class="inline-flex items-center gap-2">
-											<HardDrive size={16} aria-hidden="true" className="shrink-0 text-primary-300" />
-											{plan.storageGb} {copy.plans.storage}
-										</span>
-									</Tooltip>
-								</li>
-							</ul>
-							<p class="flex-1 text-sm text-pretty text-white">{copy.plans.blurbs[plan.id]}</p>
-							<div class="mt-auto pt-4">
-								<Button
-									href={signupUrlForPlan(plan.id)}
-									plan={plan.id}
-									class="w-full min-w-0 [&_.k-btn-l]:min-w-0 [&_.k-btn-l]:flex-1 [&_.k-btn-l]:justify-center [&_.k-btn-l]:px-3 sm:[&_.k-btn-l]:px-4 lg:[&_.k-btn-l]:px-[1.35rem]"
-								>
-									{copy.plans.cta}
-								</Button>
-							</div>
-						</li>
-					))
-				}
-			</ul>
-			<p class="mt-4 text-sm text-ink/75">{copy.plans.annualDetails}</p>
-			<div class="mt-4 rounded-2xl border border-white/10 bg-[#18154E] p-5 sm:p-6 lg:p-7">
-				<h3 class="font-display text-2xl font-semibold text-white">{copy.plans.names.enterprise}</h3>
-				<div class="mt-4 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-					<p class="min-w-0 flex-1 text-pretty text-white lg:max-w-[38rem]">
-						{copy.plans.blurbs.enterprise}
-					</p>
-					<div class="flex w-full shrink-0 items-center lg:w-auto lg:justify-center">
-						<Button
-							href={`mailto:${copy.footer.email}`}
-							plan="enterprise"
-							class="w-full min-w-0 lg:w-auto [&_.k-btn-l]:flex-1 [&_.k-btn-l]:justify-center [&_.k-btn-l]:px-4 lg:[&_.k-btn-l]:px-10"
-						>
-							{copy.plans.enterpriseCta}
-						</Button>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	{/* Piezas al mes */}
-	<section id="piezas" class:list={[sectionY, 'scroll-mt-28', band, hairline]}>
-		<div class:list={[shell, 'relative']}>
-			<h2 class={h2}>{copy.finder.title}</h2>
-			<p class={lead}>{copy.finder.intro}</p>
-			<p class="mt-4 w-full rounded-xl border border-primary/30 bg-primary-900/20 px-4 py-3 text-sm font-semibold text-pretty text-primary-200">
-				{copy.finder.disclaimer}
-			</p>
-			<div class="mt-8">
-				<PlanFinder client:visible copy={copy.finder} planNames={copy.plans.names} />
 			</div>
 		</div>
 	</section>

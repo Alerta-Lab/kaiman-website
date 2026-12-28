@@ -1,8 +1,9 @@
 name: Deploy to GitHub Pages
 
+# Disabled on push: production deploys on Vercel. The static Pages build currently
+# fails with GetStaticPathsRequired on dynamic blog routes. Keep workflow_dispatch
+# only if a future static export is needed.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

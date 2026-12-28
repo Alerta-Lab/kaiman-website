@@ -7,7 +7,7 @@ export const wireframe = {
 		titleAfter: 'deja que la IA',
 		titleAccent: 'aprenda de ti.',
 		body1:
-			'Kaiman es una plataforma de inteligencia artificial que aprende sobre tu negocio, entiende tu marca y utiliza ese conocimiento para ayudarte a crear estrategias, campañas, imágenes, videos, sitios web y mucho más.',
+			'Kaiman es una plataforma de inteligencia artificial que aprende sobre tu negocio, entiende tu marca y utiliza ese conocimiento para ayudarte a crear estrategias, campañas, imágenes, videos y mucho más.',
 		body2: 'Todo con la personalidad de tu marca y el conocimiento de tu negocio.',
 		cta: 'Comienza tu prueba gratis',
 		trial: 'Prueba gratis 14 días · 300 créditos',
@@ -23,10 +23,8 @@ export const wireframe = {
 			image: 'Imagen',
 			analysis: 'Análisis',
 			audio: 'Audio',
-			presentation: 'Presentación',
 			script: 'Guión',
 			video: 'Video',
-			website: 'Sitio web',
 		},
 	},
 	origin: {
@@ -99,7 +97,7 @@ export const wireframe = {
 			'Preferencias',
 			'Qué evitar',
 		],
-		resultAlt: 'Piezas de marca consistentes',
+		resultAlt: 'Pantalla Tu marca en Kaiman 2.0 con datos, identidad y tono',
 	},
 	stories: {
 		title: 'Kaiman, para todo tipo de pequeñas y medianas empresas.',
@@ -158,7 +156,7 @@ export const wireframe = {
 			{
 				n: '03',
 				title: 'Generar visibilidad',
-				body: 'Crea y programa contenido, imágenes, videos y campañas para mantener tu marca presente frente a las audiencias que quieres alcanzar.',
+				body: 'Crea contenido, imágenes, videos y campañas para mantener tu marca presente frente a las audiencias que quieres alcanzar.',
 			},
 			{
 				n: '04',
@@ -191,7 +189,7 @@ export const wireframe = {
 			{
 				n: '04',
 				title: 'Lanzar',
-				body: 'Conecta tus redes sociales, organiza tu contenido y programa su publicación en Meta, TikTok, LinkedIn y YouTube con las fechas, piezas y mensajes que hayas definido.',
+				body: 'Organiza tu contenido para Meta y TikTok. La programación de publicaciones en esas redes estará disponible próximamente.',
 			},
 			{
 				n: '05',
@@ -259,6 +257,7 @@ export const wireframe = {
 	tools: {
 		title: 'Todo un equipo de marketing en una sola plataforma.',
 		examplesTitle: 'Ejemplos de lo que puedes hacer con Kaiman',
+		comingSoon: 'Próximamente',
 		body1: 'Kaiman fue creado para ayudar a pequeñas y medianas empresas a hacer mejor marketing, de manera más eficiente.',
 		body2:
 			'Por eso reúne estrategia, creatividad, producción y distribución en una sola plataforma, sin que tengas que convertirte en experto en cada herramienta.',
@@ -282,12 +281,13 @@ export const wireframe = {
 				body: '',
 				image: '3',
 				imageAlt: 'Calendario de campañas para programar publicaciones en redes',
+				comingSoon: true,
 			},
 			{
 				title: 'Analizar tus resultados y mejorar tu desempeño.',
 				body: '',
 				image: '4',
-				imageAlt: 'Panel de análisis de resultados y desempeño',
+				imageAlt: 'Pantalla de Informes de Kaiman 2.0 con actividad del espacio de trabajo',
 			},
 			{
 				title: 'Crear tus propios avatares y hablar en cualquier idioma.',
@@ -296,10 +296,10 @@ export const wireframe = {
 				imageAlt: 'Avatar personalizado hablando en varios idiomas',
 			},
 			{
-				title: 'Desarrollar websites listos para publicar.',
+				title: 'Guardar imágenes y archivos de marca en la Biblioteca multimedia.',
 				body: '',
 				image: '6',
-				imageAlt: 'Diseño de sitio web listo para publicar desde Kaiman',
+				imageAlt: 'Biblioteca multimedia de Kaiman 2.0 con imágenes y archivos de marca',
 			},
 			{
 				title: 'Editar fotos, video y audio.',
@@ -314,14 +314,12 @@ export const wireframe = {
 				imageAlt: 'Vista de análisis de mercado con oportunidades de negocio',
 			},
 		],
-		categoriesTitle: 'Siete tipos de generación:',
+		categoriesTitle: 'Cinco tipos de generación:',
 		categories: [
 			{ id: 'image', label: 'Imágenes' },
 			{ id: 'video', label: 'Videos' },
 			{ id: 'audio', label: 'Audios' },
 			{ id: 'script', label: 'Guiones' },
-			{ id: 'presentation', label: 'Presentaciones' },
-			{ id: 'website', label: 'Sitios web' },
 			{ id: 'analysis', label: 'Análisis' },
 		],
 	},
@@ -364,12 +362,10 @@ export const wireframe = {
 		leftItems: [
 			'Generación de imágenes y textos (ChatGPT)',
 			'Generación de videos (Veo 3)',
-			'Presentaciones (Gamma)',
 			'Análisis de mercado (Claude)',
 			'Voz, traducción, música (ElevenLabs)',
 			'Edición de imagen, audio y video (Adobe)',
 			'Planeación de contenido (Metricool)',
-			'Búsqueda de creadores e influencers',
 		],
 		leftPrice: 'Más de $300',
 		leftPer: '/mes',
@@ -379,12 +375,10 @@ export const wireframe = {
 		rightItems: [
 			'Generación de imágenes y textos',
 			'Generación de videos',
-			'Presentaciones',
 			'Análisis de mercado',
 			'Voz, traducción, música',
 			'Edición de imagen, audio y video',
 			'Planeación de contenido',
-			'Búsqueda de creadores e influencers',
 		],
 		rightHighlightBrand: 'Brand Understanding',
 		rightHighlightRest: 'integrado',
@@ -399,7 +393,7 @@ export const wireframe = {
 			{ industry: 'Restaurantes', title: 'Lanzamiento de menús de temporada y promociones para fechas especiales' },
 			{ industry: 'Realtors', title: 'Un calendario social que vende tus listings' },
 			{ industry: 'Spas', title: 'Descuentos en paquetes y membresía' },
-			{ industry: 'Agencias de marketing', title: 'Propuestas y pitch decks con mayor eficiencia' },
+			{ industry: 'Agencias de marketing', title: 'Propuestas comerciales con mayor eficiencia' },
 			{ industry: 'Firmas de abogados', title: 'Contenido revisado para cumplir con regulaciones' },
 			{ industry: 'Salones de belleza', title: 'Programas de lealtad y referencia' },
 			{ industry: 'Clínicas dentales', title: 'Promover nuevos servicios manteniendo consistencia de marca' },
@@ -429,7 +423,7 @@ export const wireframe = {
 			},
 			{
 				q: '¿Cómo funcionan los créditos?',
-				a: 'Los créditos son la unidad de uso de la plataforma. Una imagen usa 16 créditos y un video de 5 segundos usa 252. Un minuto de voz usa alrededor de 22 y un guion, alrededor de 16. El consumo exacto depende de la herramienta y de las opciones elegidas, y siempre lo ves antes de generar.',
+				a: 'Los créditos son la unidad de uso de la plataforma. Una imagen usa 16 créditos y un video de 5 segundos usa 252. Un minuto de voz usa alrededor de 22 y un guion, alrededor de 16. El consumo exacto depende de la herramienta y de las opciones elegidas, y siempre lo ves antes de generar. Los créditos de los planes mensuales se renuevan en cada ciclo de facturación y no se acumulan. Los paquetes de créditos comprados y los 300 créditos de la prueba gratis (14 días) no vencen.',
 			},
 			{
 				q: '¿Puedo manejar más de una marca o negocio desde mi cuenta?',
@@ -437,11 +431,11 @@ export const wireframe = {
 			},
 			{
 				q: '¿Qué incluye la prueba gratis?',
-				a: 'La prueba gratis incluye 14 días y 300 créditos para explorar las funciones de Kaiman y crear contenido para tu negocio.',
+				a: 'La prueba gratis incluye 14 días y 300 créditos para explorar las funciones de Kaiman y crear contenido para tu negocio. Los créditos de la prueba no vencen.',
 			},
 			{
 				q: '¿Puedo conectar mis redes sociales a Kaiman?',
-				a: 'Sí. Kaiman puede conectarse con Meta, TikTok, LinkedIn y YouTube para ayudarte a organizar y programar la publicación del contenido que desarrollas.',
+				a: 'La programación de publicaciones en Meta y TikTok estará disponible próximamente. Ya puedes crear el contenido en Kaiman y publicarlo desde esas redes.',
 			},
 		],
 	},

@@ -2,7 +2,7 @@ export const landing = {
 	meta: {
 		title: 'Kaiman | Marketing con IA para tu negocio',
 		description:
-			'Kaiman es una plataforma de inteligencia artificial que aprende sobre tu negocio, entiende tu marca y te ayuda a crear estrategias, campañas, imágenes, videos, sitios web y más.',
+			'Kaiman es una plataforma de inteligencia artificial que aprende sobre tu negocio, entiende tu marca y te ayuda a crear estrategias, campañas, imágenes, videos y más.',
 	},
 	nav: {
 		product: 'Producto',
@@ -24,7 +24,7 @@ export const landing = {
 		eyebrow: 'Negocios pequeños. Marketing en grande.',
 		title: 'Mejor que aprender IA, deja que la IA aprenda de ti.',
 		subtitle:
-			'Kaiman es una plataforma de inteligencia artificial que aprende sobre tu negocio, entiende tu marca y utiliza ese conocimiento para ayudarte a crear estrategias, campañas, imágenes, videos, sitios web y mucho más.',
+			'Kaiman es una plataforma de inteligencia artificial que aprende sobre tu negocio, entiende tu marca y utiliza ese conocimiento para ayudarte a crear estrategias, campañas, imágenes, videos y mucho más.',
 		support: 'Todo con la personalidad de tu marca y el conocimiento de tu negocio.',
 		cta: 'Comienza tu prueba gratis',
 		secondaryCta: 'Descubre cómo funciona',
@@ -171,7 +171,7 @@ export const landing = {
 					},
 					{
 						title: 'Generar visibilidad',
-						body: 'Crea y programa contenido, imágenes, videos y campañas para mantener tu marca presente frente a las audiencias que quieres alcanzar.',
+						body: 'Crea contenido, imágenes, videos y campañas para mantener tu marca presente frente a las audiencias que quieres alcanzar.',
 					},
 					{
 						title: 'Facilitar la captación',
@@ -201,7 +201,7 @@ export const landing = {
 					},
 					{
 						title: 'Lanzar',
-						body: 'Conecta tus redes sociales, organiza tu contenido y programa su publicación en Meta, TikTok, LinkedIn y YouTube con las fechas, piezas y mensajes que hayas definido.',
+						body: 'Organiza tu contenido para Meta y TikTok. La programación de publicaciones en esas redes estará disponible próximamente.',
 					},
 					{
 						title: 'Aprender',
@@ -281,11 +281,11 @@ export const landing = {
 			},
 			{
 				title: 'Presencia digital',
-				body: 'Crea páginas, sitios y experiencias digitales alrededor de las necesidades de tu negocio.',
+				body: 'Guarda imágenes y archivos de marca en la Biblioteca multimedia y reutilízalos en tus piezas.',
 			},
 			{
 				title: 'Distribución',
-				body: 'Organiza, programa y publica tu contenido en los canales donde necesitas estar.',
+				body: 'Organiza tu contenido para los canales donde necesitas estar. La programación en Meta y TikTok estará disponible próximamente.',
 			},
 			{
 				title: 'Análisis y aprendizaje',
@@ -388,6 +388,21 @@ export const landing = {
 	plans: {
 		annualOffer: 'Anual: {price}/año · {credits} créditos/mes',
 		annualDetails: 'Facturación anual por adelantado: mismo precio mensual × 12 y 10% más créditos cada mes. El ciclo se confirma en la plataforma.',
+		expirationNote:
+			'Los créditos de los planes mensuales se renuevan en cada ciclo de facturación y no se acumulan. Los paquetes de créditos comprados y los 300 créditos de la prueba gratis (14 días) no vencen.',
+		packsTitle: 'Paquetes de créditos (no vencen)',
+		packsNote: 'Compra créditos extra cuando los necesites. Estos paquetes no vencen.',
+		packNames: {
+			xs: 'Boost XS',
+			s: 'Boost S',
+			m: 'Boost M',
+			l: 'Boost L',
+			xl: 'Boost XL',
+		},
+		storageAddonsTitle: 'Almacenamiento extra mensual',
+		storageAddonsNote: 'El almacenamiento incluido sigue siendo 1 GB, 3 GB o 5 GB según el plan.',
+		storageAddonUnit: 'GB',
+		perMonthShort: '/mes',
 		title: 'Un mejor marketing debe estar al alcance de tu negocio.',
 		intro:
 			'Elige el plan que mejor se adapte a las necesidades de tu empresa. Todos los planes de Kaiman parten del mismo Brand Understanding y te dan acceso a capacidades de marketing diseñadas para ayudarte a trabajar mejor y más eficientemente.',
@@ -485,7 +500,7 @@ export const landing = {
 			},
 			{
 				q: '¿Cómo funcionan los créditos?',
-				a: 'Los créditos son la unidad de uso de la plataforma. Una imagen usa 16 créditos y un video de 5 segundos usa 252. Un minuto de voz usa alrededor de 22 y un guion, alrededor de 16. El consumo exacto depende de la herramienta y de las opciones elegidas, y siempre lo ves antes de generar.',
+				a: 'Los créditos son la unidad de uso de la plataforma. Una imagen usa 16 créditos y un video de 5 segundos usa 252. Un minuto de voz usa alrededor de 22 y un guion, alrededor de 16. El consumo exacto depende de la herramienta y de las opciones elegidas, y siempre lo ves antes de generar. Los créditos de los planes mensuales se renuevan en cada ciclo de facturación y no se acumulan. Los paquetes de créditos comprados y los 300 créditos de la prueba gratis (14 días) no vencen.',
 			},
 			{
 				q: '¿Puedo manejar más de una marca o negocio desde mi cuenta?',
@@ -493,11 +508,11 @@ export const landing = {
 			},
 			{
 				q: '¿Qué incluye la prueba gratis?',
-				a: 'La prueba gratis incluye 14 días y 300 créditos para explorar las funciones de Kaiman y crear contenido para tu negocio.',
+				a: 'La prueba gratis incluye 14 días y 300 créditos para explorar las funciones de Kaiman y crear contenido para tu negocio. Los créditos de la prueba no vencen.',
 			},
 			{
 				q: '¿Puedo conectar mis redes sociales a Kaiman?',
-				a: 'Sí. Kaiman puede conectarse con Meta, TikTok, LinkedIn y YouTube para ayudarte a organizar y programar la publicación del contenido que desarrollas.',
+				a: 'La programación de publicaciones en Meta y TikTok estará disponible próximamente. Ya puedes crear el contenido en Kaiman y publicarlo desde esas redes.',
 			},
 		],
 	},

@@ -5,7 +5,7 @@ export const wireframe = {
 		titleAfter: 'Let AI',
 		titleAccent: 'learn from you.',
 		body1:
-			'Kaiman is an AI platform that learns about your business, understands your brand, and uses that knowledge to help you create strategies, campaigns, images, videos, websites, and more.',
+			'Kaiman is an AI platform that learns about your business, understands your brand, and uses that knowledge to help you create strategies, campaigns, images, videos, and more.',
 		body2: 'Everything with your brand personality and knowledge of your business.',
 		cta: 'Start your free trial',
 		trial: '14-day free trial · 300 credits',
@@ -21,10 +21,8 @@ export const wireframe = {
 			image: 'Image',
 			analysis: 'Analysis',
 			audio: 'Audio',
-			presentation: 'Presentation',
 			script: 'Script',
 			video: 'Video',
-			website: 'Website',
 		},
 	},
 	origin: {
@@ -97,7 +95,7 @@ export const wireframe = {
 			'Preferences',
 			'What to avoid',
 		],
-		resultAlt: 'Consistent brand pieces side by side',
+		resultAlt: 'Kaiman 2.0 brand screen with business details, identity, and tone',
 	},
 	stories: {
 		title: 'Kaiman, for every kind of small and mid-size business.',
@@ -156,7 +154,7 @@ export const wireframe = {
 			{
 				n: '03',
 				title: 'Generate visibility',
-				body: 'Create and schedule content, images, videos, and campaigns to keep your brand present in front of the audiences you want to reach.',
+				body: 'Create content, images, videos, and campaigns to keep your brand present in front of the audiences you want to reach.',
 			},
 			{
 				n: '04',
@@ -189,7 +187,7 @@ export const wireframe = {
 			{
 				n: '04',
 				title: 'Launch',
-				body: 'Connect your social networks, organize your content, and schedule publication on Meta, TikTok, LinkedIn, and YouTube with the dates, pieces, and messages you defined.',
+				body: 'Organize your content for Meta and TikTok. Scheduling posts on those networks is coming soon.',
 			},
 			{
 				n: '05',
@@ -257,6 +255,7 @@ export const wireframe = {
 	tools: {
 		title: 'A full marketing team in one platform.',
 		examplesTitle: 'Examples of what you can do with Kaiman',
+		comingSoon: 'Coming soon',
 		body1: 'Kaiman was built to help small and mid-size businesses do better marketing, more efficiently.',
 		body2:
 			'That is why it brings strategy, creativity, production, and distribution together in one platform, without requiring you to become an expert in every tool.',
@@ -280,12 +279,13 @@ export const wireframe = {
 				body: '',
 				image: '3',
 				imageAlt: 'Campaign calendar for scheduling posts across social networks',
+				comingSoon: true,
 			},
 			{
 				title: 'Analyze your results and improve performance.',
 				body: '',
 				image: '4',
-				imageAlt: 'Performance analytics dashboard with results and insights',
+				imageAlt: 'Kaiman 2.0 reports screen for workspace activity and study usage',
 			},
 			{
 				title: 'Create your own avatars and speak any language.',
@@ -294,10 +294,10 @@ export const wireframe = {
 				imageAlt: 'Custom avatar speaking in multiple languages',
 			},
 			{
-				title: 'Build websites ready to publish.',
+				title: 'Keep brand images and files in the Media Library.',
 				body: '',
 				image: '6',
-				imageAlt: 'Website layout ready to publish from Kaiman',
+				imageAlt: 'Kaiman 2.0 Media Library with brand images and files',
 			},
 			{
 				title: 'Edit photos, video, and audio.',
@@ -312,14 +312,12 @@ export const wireframe = {
 				imageAlt: 'Market analysis view showing business opportunities',
 			},
 		],
-		categoriesTitle: 'Seven generation types:',
+		categoriesTitle: 'Five generation types:',
 		categories: [
 			{ id: 'image', label: 'Images' },
 			{ id: 'video', label: 'Videos' },
 			{ id: 'audio', label: 'Audio' },
 			{ id: 'script', label: 'Scripts' },
-			{ id: 'presentation', label: 'Presentations' },
-			{ id: 'website', label: 'Websites' },
 			{ id: 'analysis', label: 'Analysis' },
 		],
 	},
@@ -362,12 +360,10 @@ export const wireframe = {
 		leftItems: [
 			'Image and text generation (ChatGPT)',
 			'Video generation (Veo 3)',
-			'Presentations (Gamma)',
 			'Market analysis (Claude)',
 			'Voice, translation, music (ElevenLabs)',
 			'Image, audio, and video editing (Adobe)',
 			'Content planning (Metricool)',
-			'Creator and influencer search',
 		],
 		leftPrice: 'Over $300',
 		leftPer: '/month',
@@ -377,12 +373,10 @@ export const wireframe = {
 		rightItems: [
 			'Image and text generation',
 			'Video generation',
-			'Presentations',
 			'Market analysis',
 			'Voice, translation, music',
 			'Image, audio, and video editing',
 			'Content planning',
-			'Creator and influencer search',
 		],
 		rightHighlightBrand: 'Brand Understanding',
 		rightHighlightRest: 'built in',
@@ -397,7 +391,7 @@ export const wireframe = {
 			{ industry: 'Restaurants', title: 'Seasonal menu launches and special-date promotions' },
 			{ industry: 'Realtors', title: 'A social calendar that sells your listings' },
 			{ industry: 'Spas', title: 'Package discounts and memberships' },
-			{ industry: 'Marketing agencies', title: 'Proposals and pitch decks with more efficiency' },
+			{ industry: 'Marketing agencies', title: 'Commercial proposals with more efficiency' },
 			{ industry: 'Law firms', title: 'Content reviewed to meet regulations' },
 			{ industry: 'Beauty salons', title: 'Loyalty and referral programs' },
 			{ industry: 'Dental clinics', title: 'Promote new services while keeping brand consistency' },
@@ -427,7 +421,7 @@ export const wireframe = {
 			},
 			{
 				q: 'How do credits work?',
-				a: "Credits are the platform's unit of use. An image uses 16 credits and a 5-second video uses 252. One minute of voice uses about 22 and a script about 16. Exact usage depends on the tool and the options you choose, and you always see it before generating.",
+				a: "Credits are the platform's unit of use. An image uses 16 credits and a 5-second video uses 252. One minute of voice uses about 22 and a script about 16. Exact usage depends on the tool and the options you choose, and you always see it before generating. Monthly plan credits renew each billing cycle and do not roll over. Purchased credit packs and free trial credits (300 credits, 14 days) never expire.",
 			},
 			{
 				q: 'Can I manage more than one brand or business from my account?',
@@ -435,11 +429,11 @@ export const wireframe = {
 			},
 			{
 				q: 'What does the free trial include?',
-				a: 'The free trial includes 14 days and 300 credits to explore Kaiman’s features and create content for your business.',
+				a: 'The free trial includes 14 days and 300 credits to explore Kaiman’s features and create content for your business. Trial credits never expire.',
 			},
 			{
 				q: 'Can I connect my social networks to Kaiman?',
-				a: 'Yes. Kaiman can connect with Meta, TikTok, LinkedIn, and YouTube to help you organize and schedule publication of the content you create.',
+				a: 'Scheduling posts on Meta and TikTok is coming soon. You can already create the content in Kaiman and publish it from those networks.',
 			},
 		],
 	},

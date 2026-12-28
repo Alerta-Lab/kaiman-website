@@ -4,7 +4,7 @@ export const landing = {
 	meta: {
 		title: 'Kaiman | AI Marketing for Your Business',
 		description:
-			'Kaiman is an artificial intelligence platform that learns about your business, understands your brand, and helps you create strategies, campaigns, images, videos, websites, and more.',
+			'Kaiman is an artificial intelligence platform that learns about your business, understands your brand, and helps you create strategies, campaigns, images, videos, and more.',
 	},
 	nav: {
 		product: 'Product',
@@ -26,7 +26,7 @@ export const landing = {
 		eyebrow: 'Small businesses. Big marketing.',
 		title: 'Rather than learning AI, let AI learn from you.',
 		subtitle:
-			'Kaiman is an artificial intelligence platform that learns about your business, understands your brand, and uses that knowledge to help you create strategies, campaigns, images, videos, websites, and much more.',
+			'Kaiman is an artificial intelligence platform that learns about your business, understands your brand, and uses that knowledge to help you create strategies, campaigns, images, videos, and much more.',
 		support: 'All with your brand personality and knowledge of your business.',
 		cta: 'Start your free trial',
 		secondaryCta: 'See how it works',
@@ -172,7 +172,7 @@ export const landing = {
 					},
 					{
 						title: 'Create visibility',
-						body: 'Create and schedule content, images, videos, and campaigns to keep your brand present in front of the audiences you want to reach.',
+						body: 'Create content, images, videos, and campaigns to keep your brand present in front of the audiences you want to reach.',
 					},
 					{
 						title: 'Make capture easier',
@@ -202,7 +202,7 @@ export const landing = {
 					},
 					{
 						title: 'Launch',
-						body: 'Connect your social networks, organize your content, and schedule publishing on Meta, TikTok, LinkedIn, and YouTube with the dates, pieces, and messages you defined.',
+						body: 'Organize your content for Meta and TikTok. Scheduling posts on those networks is coming soon.',
 					},
 					{
 						title: 'Learn',
@@ -282,11 +282,11 @@ export const landing = {
 			},
 			{
 				title: 'Digital presence',
-				body: 'Create pages, sites, and digital experiences around the needs of your business.',
+				body: 'Keep brand images and files in the Media Library and reuse them in your pieces.',
 			},
 			{
 				title: 'Distribution',
-				body: 'Organize, schedule, and publish your content on the channels where you need to be.',
+				body: 'Organize your content for the channels where you need to be. Scheduling on Meta and TikTok is coming soon.',
 			},
 			{
 				title: 'Analysis and learning',
@@ -389,6 +389,21 @@ export const landing = {
 	plans: {
 		annualOffer: 'Annual: {price}/year · {credits} credits/month',
 		annualDetails: 'Annual billing is paid upfront: the same monthly price × 12 and 10% more credits each month. Confirm the billing cycle on the platform.',
+		expirationNote:
+			'Monthly plan credits renew each billing cycle and do not roll over. Purchased credit packs and free trial credits (300 credits, 14 days) never expire.',
+		packsTitle: 'Credit top-up packs (never expire)',
+		packsNote: 'Buy extra credits when you need them. These packs never expire.',
+		packNames: {
+			xs: 'Boost XS',
+			s: 'Boost S',
+			m: 'Boost M',
+			l: 'Boost L',
+			xl: 'Boost XL',
+		},
+		storageAddonsTitle: 'Monthly extra storage add-ons',
+		storageAddonsNote: 'Included storage stays 1 GB, 3 GB, or 5 GB by plan.',
+		storageAddonUnit: 'GB',
+		perMonthShort: '/mo',
 		title: 'Better marketing should be within reach for your business.',
 		intro:
 			'Choose the plan that best fits your company’s needs. Every Kaiman plan starts from the same Brand Understanding and gives you access to marketing capabilities designed to help you work better and more efficiently.',
@@ -486,7 +501,7 @@ export const landing = {
 			},
 			{
 				q: 'How do credits work?',
-				a: "Credits are the platform's unit of use. An image uses 16 credits and a 5-second video uses 252. One minute of voice uses about 22 and a script about 16. Exact usage depends on the tool and the options you choose, and you always see it before generating.",
+				a: "Credits are the platform's unit of use. An image uses 16 credits and a 5-second video uses 252. One minute of voice uses about 22 and a script about 16. Exact usage depends on the tool and the options you choose, and you always see it before generating. Monthly plan credits renew each billing cycle and do not roll over. Purchased credit packs and free trial credits (300 credits, 14 days) never expire.",
 			},
 			{
 				q: 'Can I manage more than one brand or business from my account?',
@@ -494,11 +509,11 @@ export const landing = {
 			},
 			{
 				q: 'What does the free trial include?',
-				a: 'The free trial includes 14 days and 300 credits to explore Kaiman’s features and create content for your business.',
+				a: 'The free trial includes 14 days and 300 credits to explore Kaiman’s features and create content for your business. Trial credits never expire.',
 			},
 			{
 				q: 'Can I connect my social networks to Kaiman?',
-				a: 'Yes. Kaiman can connect with Meta, TikTok, LinkedIn, and YouTube to help you organize and schedule publishing for the content you create.',
+				a: 'Scheduling posts on Meta and TikTok is coming soon. You can already create the content in Kaiman and publish it from those networks.',
 			},
 		],
 	},
