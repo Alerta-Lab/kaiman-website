@@ -1,5 +1,5 @@
 import { MessageCircle, RotateCcw, Send, X } from 'lucide-react';
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { Locale } from '../../i18n';
 import type { LandingCopy } from '../../i18n/locales/es/landing';
 
@@ -43,18 +43,56 @@ function syncChatUrl(open: boolean) {
 	if (next !== current) history.replaceState(null, '', next);
 }
 
-/** Renders `**bold**` as strong; leaves other text plain (no HTML injection). */
-function renderMessageText(content: string) {
+/** Renders bold and approved HTTPS links as React elements, without inserting HTML. */
+export function renderMessageText(content: string) {
+	const renderLinks = (text: string) => {
+		const nodes: ReactNode[] = [];
+		const links = /\[([^\]\n]+)\]\((https:\/\/[^\s<>]*?)\)|https:\/\/[^\s<>"'*]+/gi;
+		let cursor = 0;
+		for (const match of text.matchAll(links)) {
+			nodes.push(text.slice(cursor, match.index));
+			const destination = match[2] ?? match[0];
+			const href = destination.replace(/[.,)*]+$/, '');
+			let allowed = false;
+			try {
+				const url = new URL(href);
+				allowed = url.protocol === 'https:' &&
+					['kaimanstudio.ai', 'www.kaimanstudio.ai', 'app.kaimanstudio.ai'].includes(url.hostname) &&
+					!url.username && !url.password && !href.includes('\\');
+			} catch {
+				// Invalid addresses stay plain text.
+			}
+			if (allowed) {
+				nodes.push(
+					<a
+						key={match.index}
+						href={href}
+						target="_blank"
+						rel="noopener noreferrer"
+						className="break-words text-inherit underline decoration-2 underline-offset-2 hover:decoration-white/60 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+					>
+						{match[1] ?? href}
+					</a>,
+					destination.slice(href.length),
+				);
+			} else {
+				nodes.push(match[0]);
+			}
+			cursor = match.index + match[0].length;
+		}
+		nodes.push(text.slice(cursor));
+		return nodes;
+	};
 	const parts = content.split(/(\*\*[^*]+\*\*)/g);
 	return parts.map((part, index) => {
 		if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
 			return (
 				<strong key={index} className="font-semibold">
-					{part.slice(2, -2)}
+					{renderLinks(part.slice(2, -2))}
 				</strong>
 			);
 		}
-		return <span key={index}>{part}</span>;
+		return <span key={index}>{renderLinks(part)}</span>;
 	});
 }
 
