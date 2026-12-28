@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { creditPacks, creditUnitUsd, pieceCredits, plans, planTerms, recommendPlan } from './plans';
+import { creditPacks, creditUnitUsd, pieceCredits, plans, planTerms, recommendPlan, storageAddons } from './plans';
 
 describe('public subscription catalog', () => {
 	it('quotes the confirmed annual payment and monthly allowance without a price discount', () => {
@@ -48,6 +48,14 @@ describe('public subscription catalog', () => {
 			{ id: 'm', credits: 7500, usd: 89.99 },
 			{ id: 'l', credits: 15000, usd: 169.99 },
 			{ id: 'xl', credits: 38000, usd: 399.99 },
+		]);
+	});
+	it('quotes monthly extra storage add-ons without changing included plan storage', () => {
+		expect(storageAddons).toEqual([
+			{ id: '10', gb: 10, monthlyUsd: 9.99 },
+			{ id: '50', gb: 50, monthlyUsd: 29.99 },
+			{ id: '200', gb: 200, monthlyUsd: 79.99 },
+			{ id: '500', gb: 500, monthlyUsd: 149.99 },
 		]);
 	});
 	it('estimates the initial four-tool workload as 3200 credits and recommends Starter', () => {

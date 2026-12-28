@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { getEnv } from '../../../server/env';
 
-const chatUrl = 'https://wizard-ai-api.com/api/public/kaiman/chat';
+const defaultChatUrl = 'https://app.kaimanstudio.ai/api/public/kaiman/chat';
 const inputSchema = z.object({
 	message: z.string().trim().min(1).max(2000),
 	locale: z.enum(['es', 'en']).default('es'),
@@ -19,7 +19,26 @@ function json(body: unknown, status: number, extraHeaders: HeadersInit = {}) {
 	return Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...extraHeaders } });
 }
 
-export const POST: APIRoute = async ({ request }) => {
+function chatUrl() {
+	return getEnv('KAIMAN_PUBLIC_CHAT_URL') ?? defaultChatUrl;
+}
+
+function chatKey() {
+	return getEnv('KAIMAN_PUBLIC_CHAT_KEY') ?? getEnv('KAIMAN_PUBLIC_CHAT_API_KEY');
+}
+
+function firstHop(value: string | null | undefined) {
+	const hop = value?.split(',', 1)[0]?.trim();
+	return hop ? hop : undefined;
+}
+
+function visitorAddress(request: Request, clientAddress?: string) {
+	return firstHop(request.headers.get('x-forwarded-for'))
+		?? firstHop(request.headers.get('x-real-ip'))
+		?? firstHop(clientAddress);
+}
+
+export const POST: APIRoute = async ({ request, clientAddress }) => {
 	const contentType = request.headers.get('content-type')?.split(';', 1)[0]?.trim().toLowerCase();
 	if (contentType !== 'application/json') return json({ error: 'Content-Type must be application/json.', code: 'invalid_request' }, 415);
 	const declaredLength = Number(request.headers.get('content-length'));
@@ -51,11 +70,13 @@ export const POST: APIRoute = async ({ request }) => {
 	if (!input.success) return json({ error: 'Invalid message, locale or session_id.', code: 'invalid_request' }, 400);
 
 	const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-	const key = getEnv('KAIMAN_PUBLIC_CHAT_API_KEY');
+	const key = chatKey();
 	if (key) headers['X-Kaiman-Public-Chat-Key'] = key;
+	const visitor = visitorAddress(request, clientAddress);
+	if (visitor) headers['X-Kaiman-Visitor'] = visitor;
 	let upstream: Response;
 	try {
-		upstream = await fetch(chatUrl, {
+		upstream = await fetch(chatUrl(), {
 			method: 'POST', headers, body: JSON.stringify(input.data), signal: AbortSignal.timeout(30000),
 		});
 	} catch (error) {
@@ -66,6 +87,7 @@ export const POST: APIRoute = async ({ request }) => {
 		const retry = upstream.headers.get('retry-after');
 		return json({ error: 'Too many requests. Please try again later.', code: 'rate_limited' }, 429, retry ? { 'Retry-After': retry } : {});
 	}
+	if (upstream.status === 503) return json({ error: 'Chat service unavailable.', code: 'upstream_unavailable' }, 503);
 	if (!upstream.ok) return json({ error: 'Chat service unavailable.', code: 'upstream_unavailable' }, 502);
 	try {
 		const result = outputSchema.safeParse(await upstream.json());

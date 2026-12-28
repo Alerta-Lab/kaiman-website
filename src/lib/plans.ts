@@ -48,6 +48,14 @@ export const creditPacks = [
 	{ id: 'xl', credits: 38000, usd: 399.99 },
 ] as const;
 
+/** Monthly extra storage add-ons. Included plan storage stays 1 / 3 / 5 GB. */
+export const storageAddons = [
+	{ id: '10', gb: 10, monthlyUsd: 9.99 },
+	{ id: '50', gb: 50, monthlyUsd: 29.99 },
+	{ id: '200', gb: 200, monthlyUsd: 79.99 },
+	{ id: '500', gb: 500, monthlyUsd: 149.99 },
+] as const;
+
 /**
  * Approximate weights for the monthly piece estimator (1 slider step = 1 billed unit).
  * Source: app.kaimanstudio.ai rates as of 2026-12-27.
